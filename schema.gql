@@ -1,0 +1,68 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+directive @upper on FIELD_DEFINITION
+
+type Brand {
+  id: ID!
+  name: String!
+}
+
+type Subcategory {
+  id: ID!
+  name: String!
+  slug: String!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  slug: String!
+}
+
+type Query {
+  brand(id: Int!): Brand!
+  category(id: Int!): Category!
+  subcategory: [Subcategory!]!
+  findOne(id: Int!): Subcategory!
+}
+
+type Mutation {
+  create(createSubcategoryInput: CreateSubcategoryInput!): Subcategory!
+  update(updateBrandInput: UpdateBrandInput!): Brand!
+  remove(id: Int!): Subcategory!
+  createCategory(createCategoryInput: CreateCategoryInput!): Category!
+  updateCategory(updateCategoryInput: UpdateCategoryInput!): Category!
+  removeCategory(id: Int!): Category!
+  category(updateSubcategoryInput: UpdateSubcategoryInput!): Subcategory!
+}
+
+input CreateSubcategoryInput {
+  name: String!
+  slug: String!
+  categoryId: Int!
+}
+
+input UpdateBrandInput {
+  id: ID!
+}
+
+input CreateCategoryInput {
+  """
+  Example field (placeholder)
+  """
+  name: String!
+}
+
+input UpdateCategoryInput {
+  """
+  Example field (placeholder)
+  """
+  name: String
+  id: ID!
+}
+
+input UpdateSubcategoryInput {
+  id: ID!
+}

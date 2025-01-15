@@ -1,0 +1,72 @@
+import {Injectable, NotFoundException} from '@nestjs/common'
+import {InjectRepository} from '@nestjs/typeorm'
+import {Repository, UpdateResult} from 'typeorm'
+import {Order} from '../entities/order.entity'
+import {CreateOrderInput} from '../dto/create-order.input'
+import {UpdateOrderInput} from '../dto/update-order.input'
+
+@Injectable()
+export class OrderService {
+  constructor(
+    @InjectRepository(Order)
+    private readonly orderRepository: Repository<Order>
+  ) {}
+
+  async createOrder(order: CreateOrderInput): Promise<any> {
+    try {
+      const newOrder = this.orderRepository.create(order)
+      const result = await this.orderRepository.save(newOrder)
+
+      return result
+    } catch (error) {
+      return error
+    }
+  }
+
+  async delete(id: number): Promise<UpdateResult> {
+    try {
+      // const result = await this.orderRepository.query('CALL restore_inventory_product(?)', [id])
+      const result: UpdateResult = await this.orderRepository.softDelete({id: id})
+
+      if (result.affected === 0) {
+        throw new NotFoundException('subcategory does not exist or could not be deleted')
+      }
+      return result
+    } catch (error) {
+      return error
+    }
+  }
+
+  async update(id: number, order: UpdateOrderInput): Promise<UpdateResult> {
+    try {
+      const newOrder: Order = this.orderRepository.create(order)
+      const result: UpdateResult = await this.orderRepository.update({id: id}, newOrder)
+      if (result.affected === 0) {
+        throw new NotFoundException('subcategory does not exist or could not be modify')
+      }
+      return result
+    } catch (error) {
+      return error
+    }
+  }
+
+  async findOne(id: number): Promise<any> {
+    try {
+      const order = await this.orderRepository.findOne({
+        where: {id: id},
+      })
+      return order
+    } catch (error) {
+      return error
+    }
+  }
+
+  async findAll(): Promise<UpdateOrderInput[]> {
+    try {
+      const result = await this.orderRepository.find({})
+      return result
+    } catch (error) {
+      return error
+    }
+  }
+}
