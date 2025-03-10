@@ -13,9 +13,9 @@ import {Product} from '@modules/inventory/product/entities/product.entity'
 @Entity('brands')
 @ObjectType()
 export class Brand extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id_brand'})
   @Field(() => ID)
-  id: number
+  id_brand: number
 
   @Column({
     type: 'varchar',
@@ -25,7 +25,6 @@ export class Brand extends BaseEntity {
   name: string
 
   @OneToMany(() => Product, (product) => product.brand, {
-    eager: true,
     lazy: true,
   })
   products: Product[]

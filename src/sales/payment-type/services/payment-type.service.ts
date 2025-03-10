@@ -12,28 +12,6 @@ export class PaymentTypeService {
     private readonly paymentTypeRepository: Repository<PaymentType>
   ) {}
 
-  // async createPaymentType(paymentType: CreatePaymentTypeInput): Promise<InsertResult> {
-  //   try {
-  //     console.log(paymentType)
-  //     const newPaymentType: PaymentType = this.paymentTypeRepository.create(paymentType)
-
-  //     console.log(newPaymentType)
-  //     const result: InsertResult = await this.paymentTypeRepository.upsert(newPaymentType, {
-  //       conflictPaths: {
-  //         name: true,
-  //       },
-  //     })
-  //     console.log(result)
-  //     if (result.raw.affectedRows === 0) {
-  //       throw new ConflictException('PaymentType with the same name already exists')
-  //     }
-
-  //     return result
-  //   } catch (error) {
-  //     return error
-  //   }
-  // }
-
   async createPaymentType(paymentType: CreatePaymentTypeInput): Promise<PaymentType> {
     try {
       // const result = await this.findOneByName(paymentType)
@@ -53,7 +31,9 @@ export class PaymentTypeService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.paymentTypeRepository.softDelete({id: id})
+      const result: UpdateResult = await this.paymentTypeRepository.softDelete({
+        id_payment_type: id,
+      })
 
       if (result.affected === 0) {
         throw new HttpException(
@@ -69,7 +49,7 @@ export class PaymentTypeService {
 
   async restore(id: number): Promise<PaymentType> {
     try {
-      const result = await this.paymentTypeRepository.recover({id: id})
+      const result = await this.paymentTypeRepository.recover({id_payment_type: id})
       if (result.delete_at === undefined) {
         throw new HttpException(
           {message: 'PaymentType does not exist or could not be restored!'},
@@ -106,7 +86,7 @@ export class PaymentTypeService {
 
   async findOne(id: number): Promise<PaymentType> {
     const result = await this.paymentTypeRepository.findOne({
-      where: {id: id},
+      where: {id_payment_type: id},
     })
     return result
   }

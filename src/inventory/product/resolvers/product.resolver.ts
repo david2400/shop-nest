@@ -25,7 +25,7 @@ export class ProductResolver {
 
   @Mutation(() => Product)
   updateProduct(@Args('product') updateProductInput: UpdateProductInput) {
-    return this.productService.update(updateProductInput.id, updateProductInput)
+    return this.productService.update(updateProductInput.id_product, updateProductInput)
   }
 
   @Mutation(() => Product)

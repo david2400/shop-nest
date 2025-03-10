@@ -36,7 +36,7 @@ export class CombosService {
   // }
 
   async delete(id: number): Promise<UpdateResult> {
-    const result = await this.comboRepository.softDelete({id: id})
+    const result = await this.comboRepository.softDelete({id_combo: id})
     if (result.affected === 0) {
       throw new HttpException(
         {message: 'The combo does not exist or could not be deleted!'},
@@ -47,7 +47,7 @@ export class CombosService {
   }
 
   async restore(id: number) {
-    const result = await this.comboRepository.recover({id: id})
+    const result = await this.comboRepository.recover({id_combo: id})
     if (result.delete_at === undefined) {
       throw new HttpException(
         {message: 'The combo does not exist or could not be restored!'},
@@ -59,7 +59,7 @@ export class CombosService {
 
   async update(id: number, product: UpdateComboInput): Promise<UpdateResult> {
     const newProduct = this.comboRepository.create(product)
-    const result = await this.comboRepository.update({id: id}, newProduct)
+    const result = await this.comboRepository.update({id_combo: id}, newProduct)
     if (result.affected === 0) {
       throw new HttpException(
         {message: 'The combo does not exist or could not be modify!'},
@@ -78,7 +78,7 @@ export class CombosService {
 
   async findOne(id: number): Promise<Combo> {
     const result = await this.comboRepository.findOne({
-      where: {id: id},
+      where: {id_combo: id},
     })
     return result
   }

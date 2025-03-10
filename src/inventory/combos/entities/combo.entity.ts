@@ -6,9 +6,9 @@ import {BaseEntity} from '@/common/domain/entities/base.abstract.entities'
 @Entity('combos')
 @ObjectType()
 export class Combo extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id_combo'})
   @Field(() => ID)
-  id: number
+  id_combo: number
 
   @Column({
     type: 'varchar',

@@ -7,5 +7,5 @@ export class UpdateProductOrderInput extends PartialType(CreateProductOrderInput
   @IsNotEmpty()
   @IsInt()
   @Field(() => Int)
-  id: number
+  readonly id_product_order: number
 }

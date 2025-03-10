@@ -7,5 +7,5 @@ export class UpdatePaymentTypeInput extends PartialType(CreatePaymentTypeInput) 
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_payment_type: number
 }

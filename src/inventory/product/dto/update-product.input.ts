@@ -7,5 +7,5 @@ export class UpdateProductInput extends PartialType(CreateProductInput) {
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  id: number
+  id_product: number
 }

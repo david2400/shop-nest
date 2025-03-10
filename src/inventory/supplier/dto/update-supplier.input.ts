@@ -7,5 +7,5 @@ export class UpdateSupplierInput extends PartialType(CreateSupplierInput) {
   @IsUUID()
   @IsOptional()
   @Field(() => Int)
-  id: number
+  id_supplier: number
 }

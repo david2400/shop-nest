@@ -32,7 +32,9 @@ export class ProductOrderService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.productOrderRepository.softDelete({id: id})
+      const result: UpdateResult = await this.productOrderRepository.softDelete({
+        id_product_order: id,
+      })
       if (result.affected === 0) {
         throw new NotFoundException('subcategory does not exist or could not be deleted')
       }
@@ -44,7 +46,7 @@ export class ProductOrderService {
 
   async restore(id: number) {
     try {
-      const result = await this.productOrderRepository.recover({id: id})
+      const result = await this.productOrderRepository.recover({id_product_order: id})
       if (result.delete_at === undefined) {
         throw new NotFoundException('subcategory does not exist or could not be restored')
       }
@@ -89,7 +91,7 @@ export class ProductOrderService {
   async findOne(id: number) {
     try {
       const result = await this.productOrderRepository.findOne({
-        where: {id: id},
+        where: {id_product_order: id},
       })
       return result
     } catch (error) {

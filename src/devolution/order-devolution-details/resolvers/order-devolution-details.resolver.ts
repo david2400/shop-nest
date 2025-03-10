@@ -32,7 +32,7 @@ export class OrderDevolutionDetailsResolver {
     orderDevolutionDetail: UpdateOrderDevolutionDetailInput
   ) {
     return this.orderDevolutionDetailsService.update(
-      orderDevolutionDetail.id,
+      orderDevolutionDetail.id_order_devolution_detail,
       orderDevolutionDetail
     )
   }

@@ -25,7 +25,7 @@ export class TrackingResolver {
 
   @Mutation(() => Tracking)
   updateTracking(@Args('tracking') updateTrackingInput: UpdateTrackingInput) {
-    return this.trackingService.update(updateTrackingInput.id, updateTrackingInput)
+    return this.trackingService.update(updateTrackingInput.id_trancking, updateTrackingInput)
   }
 
   @Mutation(() => Tracking)

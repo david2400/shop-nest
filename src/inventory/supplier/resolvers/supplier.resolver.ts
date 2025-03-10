@@ -25,7 +25,7 @@ export class SupplierResolver {
 
   @Mutation(() => Supplier)
   updateSupplier(@Args('updateSupplierInput') updateSupplierInput: UpdateSupplierInput) {
-    return this.supplierService.update(updateSupplierInput.id, updateSupplierInput)
+    return this.supplierService.update(updateSupplierInput.id_supplier, updateSupplierInput)
   }
 
   @Mutation(() => Supplier)

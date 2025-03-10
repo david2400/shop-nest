@@ -27,7 +27,10 @@ export class ProductCombosResolver {
 
   @Mutation(() => ProductCombo)
   updateProductCombo(@Args('productCombo') updateProductComboInput: UpdateProductComboInput) {
-    return this.productCombosService.update(updateProductComboInput.id, updateProductComboInput)
+    return this.productCombosService.update(
+      updateProductComboInput.id_product_combo,
+      updateProductComboInput
+    )
   }
 
   @Mutation(() => ProductCombo)

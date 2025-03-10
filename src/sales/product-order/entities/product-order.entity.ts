@@ -1,15 +1,17 @@
 import {Product} from '@modules/inventory/product/entities/product.entity'
 import {ObjectType, Field, Int, ID, Float} from '@nestjs/graphql'
-import {Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn} from 'typeorm'
+import {Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn} from 'typeorm'
 import {Order} from '../../order/entities/order.entity'
 import {BaseEntity} from '@/common/domain/entities/base.abstract.entities'
+import {OrderDevolutionDetail} from '@/src/devolution/order-devolution-details/entities/order-devolution-detail.entity'
+import {DispatchDetail} from '@/src/dispatch/dispatch-details/entities/dispatch-detail.entity'
 
 @Entity('product_order')
 @ObjectType()
 export class ProductOrder extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id_product_order'})
   @Field(() => ID)
-  id: number
+  id_product_order: number
 
   @Column({
     type: 'int',
@@ -40,7 +42,7 @@ export class ProductOrder extends BaseEntity {
   total: number
 
   @Column({
-    type: 'int',
+    type: 'bigint',
     nullable: false,
   })
   @Field(() => Int)
@@ -51,11 +53,11 @@ export class ProductOrder extends BaseEntity {
     lazy: true,
     persistence: false,
   })
-  @JoinColumn([{name: 'product_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'product_id'}])
   product: Product
 
   @Column({
-    type: 'int',
+    type: 'bigint',
     nullable: false,
   })
   @Field(() => Int)
@@ -66,6 +68,16 @@ export class ProductOrder extends BaseEntity {
     lazy: true,
     persistence: false,
   })
-  @JoinColumn([{name: 'order_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'order_id'}])
   order: Order
+
+  @OneToMany(() => OrderDevolutionDetail, (orderProduct) => orderProduct.product_order, {
+    lazy: true,
+  })
+  order_devolution: OrderDevolutionDetail[]
+
+  @OneToMany(() => DispatchDetail, (dispatchDetail) => dispatchDetail.product_order, {
+    lazy: true,
+  })
+  dispatch_detail: DispatchDetail[]
 }

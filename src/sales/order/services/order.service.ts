@@ -26,7 +26,7 @@ export class OrderService {
   async delete(id: number): Promise<UpdateResult> {
     try {
       // const result = await this.orderRepository.query('CALL restore_inventory_product(?)', [id])
-      const result: UpdateResult = await this.orderRepository.softDelete({id: id})
+      const result: UpdateResult = await this.orderRepository.softDelete({id_order: id})
 
       if (result.affected === 0) {
         throw new NotFoundException('subcategory does not exist or could not be deleted')
@@ -40,7 +40,7 @@ export class OrderService {
   async update(id: number, order: UpdateOrderInput): Promise<UpdateResult> {
     try {
       const newOrder: Order = this.orderRepository.create(order)
-      const result: UpdateResult = await this.orderRepository.update({id: id}, newOrder)
+      const result: UpdateResult = await this.orderRepository.update({id_order: id}, newOrder)
       if (result.affected === 0) {
         throw new NotFoundException('subcategory does not exist or could not be modify')
       }
@@ -53,7 +53,7 @@ export class OrderService {
   async findOne(id: number): Promise<any> {
     try {
       const order = await this.orderRepository.findOne({
-        where: {id: id},
+        where: {id_order: id},
       })
       return order
     } catch (error) {

@@ -38,7 +38,9 @@ export class ProductCombosService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.productComboRepository.softDelete({id: id})
+      const result: UpdateResult = await this.productComboRepository.softDelete({
+        id_product_combo: id,
+      })
       if (result.affected === 0) {
         throw new NotFoundException('subcategory does not exist or could not be deleted')
       }
@@ -50,7 +52,7 @@ export class ProductCombosService {
 
   async restore(id: number) {
     try {
-      const result = await this.productComboRepository.recover({id: id})
+      const result = await this.productComboRepository.recover({id_product_combo: id})
       if (result.delete_at === undefined) {
         throw new NotFoundException('subcategory does not exist or could not be restored')
       }
@@ -94,7 +96,7 @@ export class ProductCombosService {
   async findOne(id: number) {
     try {
       const result = await this.productComboRepository.findOne({
-        where: {id: id},
+        where: {id_product_combo: id},
       })
       return result
     } catch (error) {

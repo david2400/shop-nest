@@ -17,8 +17,7 @@ import {BaseEntity} from '@/common/domain/entities/base.abstract.entities'
 import {Customization} from '@/src/client/customization/entities/customization.entity'
 import {Subcategory} from '@/src/catalog/subcategory/entities/subcategory.entity'
 import {ProductCombo} from '../../product-combos/entities/product-combo.entity'
-import {DispatchDetail} from '@/src/dispatch/dispatch-details/entities/dispatch-detail.entity'
-import {OrderDevolutionDetail} from '@/src/devolution/order-devolution-details/entities/order-devolution-detail.entity'
+import {ProductFeature} from '@/src/product_details/product_feature/entities/product_feature.entity'
 
 @Entity('product')
 @ObjectType()
@@ -28,9 +27,9 @@ export class Product extends BaseEntity {
   // })
   // product_feature: ProductFeature[]
 
-  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id_product'})
   @Field(() => ID)
-  id: number
+  id_product: number
 
   @Column({
     type: 'varchar',
@@ -122,8 +121,9 @@ export class Product extends BaseEntity {
     cascade: true,
     lazy: true,
     persistence: false,
+    eager: true,
   })
-  @JoinColumn([{name: 'brand_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'brand_id'}])
   brand: Brand
 
   @Column({
@@ -139,14 +139,8 @@ export class Product extends BaseEntity {
     eager: true,
     persistence: false,
   })
-  @JoinColumn([{name: 'category_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'category_id'}])
   category: Category
-
-  @ManyToMany(() => Customization, (customization) => customization.customization_product, {
-    lazy: true,
-    eager: true,
-  })
-  product_customization: Customization[]
 
   @Column({
     type: 'int',
@@ -162,7 +156,7 @@ export class Product extends BaseEntity {
     eager: true,
     persistence: false,
   })
-  @JoinColumn([{name: 'subcategory_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'subcategory_id'}])
   subcategory: Subcategory
 
   @Column({
@@ -177,8 +171,14 @@ export class Product extends BaseEntity {
     lazy: true,
     persistence: false,
   })
-  @JoinColumn([{name: 'supplier_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'supplier_id'}])
   supplier: Supplier
+
+  @ManyToMany(() => Customization, (customization) => customization.customization_product, {
+    lazy: true,
+    eager: true,
+  })
+  product_customization: Customization[]
 
   @OneToMany(() => ProductOrder, (productOrder) => productOrder.product, {
     eager: true,
@@ -192,12 +192,6 @@ export class Product extends BaseEntity {
   })
   favorite_product: FavoriteProduct[]
 
-  @OneToMany(() => DispatchDetail, (dispatchProduct) => dispatchProduct.product, {
-    eager: true,
-    lazy: true,
-  })
-  dispatch_detail: DispatchDetail[]
-
   @OneToMany(() => ProductOrder, (productOrder) => productOrder.product, {
     lazy: true,
   })
@@ -208,12 +202,8 @@ export class Product extends BaseEntity {
   })
   product_combo: ProductCombo[]
 
-  @OneToMany(
-    () => OrderDevolutionDetail,
-    (orderDevolutionDetail) => orderDevolutionDetail.product,
-    {
-      lazy: true,
-    }
-  )
-  order_product: OrderDevolutionDetail[]
+  @OneToMany(() => ProductFeature, (featureProduct) => featureProduct.product, {
+    lazy: true,
+  })
+  product_feature: ProductFeature[]
 }

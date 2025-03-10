@@ -25,7 +25,7 @@ export class BrandResolver {
 
   @Mutation(() => Brand)
   updateBrand(@Args('brand') updateBrandInput: UpdateBrandInput) {
-    return this.brandService.update(updateBrandInput.id, updateBrandInput)
+    return this.brandService.update(updateBrandInput.id_brand, updateBrandInput)
   }
 
   @Mutation(() => Brand)

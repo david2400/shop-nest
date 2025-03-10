@@ -30,7 +30,7 @@ export class DispatchProductResolver {
     @Args('dispatchProduct') updateDispatchProductInput: UpdateDispatchProductInput
   ) {
     return this.dispatchProductService.update(
-      updateDispatchProductInput.id,
+      updateDispatchProductInput.id_dispatch_product,
       updateDispatchProductInput
     )
   }

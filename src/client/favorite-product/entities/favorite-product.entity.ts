@@ -2,15 +2,22 @@ import {ObjectType, Field, ID, Int} from '@nestjs/graphql'
 import {Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn} from 'typeorm'
 import {Product} from '@modules/inventory/product/entities/product.entity'
 
-@ObjectType()
 @Entity('favorite_product')
+@ObjectType()
 export class FavoriteProduct {
-  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id_favorite_product'})
   @Field(() => ID)
-  id: number
+  id_favorite_product: number
 
   @Column({
     type: 'int',
+    unsigned: true,
+  })
+  @Field(() => Int)
+  client_id: number
+
+  @Column({
+    type: 'bigint',
     nullable: false,
   })
   @Field(() => Int)
@@ -21,7 +28,7 @@ export class FavoriteProduct {
     lazy: true,
     persistence: false,
   })
-  @JoinColumn([{name: 'product_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'product_id'}])
   product: Product
 
   // @ManyToOne(() => User, (user) => user.favorite_user, {
@@ -29,6 +36,6 @@ export class FavoriteProduct {
   //   eager: true,
   //   lazy: true,
   // })
-  // @JoinColumn([{name: 'user_id', referencedColumnName: 'id'}])
+  // @JoinColumn([{name: 'user_id'}])
   // user: User
 }

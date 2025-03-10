@@ -35,7 +35,9 @@ export class MotiveDevolutionService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.motiveDevolutionRepository.softDelete({id: id})
+      const result: UpdateResult = await this.motiveDevolutionRepository.softDelete({
+        id_motive_devolution: id,
+      })
 
       if (result.affected === 0) {
         throw new HttpException(
@@ -51,7 +53,7 @@ export class MotiveDevolutionService {
 
   async restore(id: number): Promise<MotiveDevolution> {
     try {
-      const result = await this.motiveDevolutionRepository.recover({id: id})
+      const result = await this.motiveDevolutionRepository.recover({id_motive_devolution: id})
       if (result.delete_at === undefined) {
         throw new HttpException(
           {message: 'MotiveDevolution does not exist or could not be restored!'},
@@ -92,7 +94,7 @@ export class MotiveDevolutionService {
 
   async findOne(id: number): Promise<MotiveDevolution> {
     const result = await this.motiveDevolutionRepository.findOne({
-      where: {id: id},
+      where: {id_motive_devolution: id},
     })
     return result
   }

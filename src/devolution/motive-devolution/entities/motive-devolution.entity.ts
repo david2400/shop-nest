@@ -3,12 +3,12 @@ import {ObjectType, Field, ID} from '@nestjs/graphql'
 import {Column, Entity, OneToMany, PrimaryGeneratedColumn} from 'typeorm'
 import {OrderDevolution} from '../../order-devolution/entities/order-devolution.entity'
 
-@ObjectType()
 @Entity('motive_devolution')
+@ObjectType()
 export class MotiveDevolution extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id_motive_devolution'})
   @Field(() => ID)
-  id: number
+  id_motive_devolution: number
 
   @Column({
     type: 'varchar',

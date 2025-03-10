@@ -34,7 +34,9 @@ export class DispatchProductService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.dispatchProductRepository.softDelete({id: id})
+      const result: UpdateResult = await this.dispatchProductRepository.softDelete({
+        id_dispatch_product: id,
+      })
 
       if (result.affected === 0) {
         throw new HttpException(
@@ -50,7 +52,7 @@ export class DispatchProductService {
 
   async restore(id: number): Promise<DispatchProduct> {
     try {
-      const result = await this.dispatchProductRepository.recover({id: id})
+      const result = await this.dispatchProductRepository.recover({id_dispatch_product: id})
       if (result.delete_at === undefined) {
         throw new HttpException(
           {message: 'DispatchProduct does not exist or could not be restored!'},
@@ -91,7 +93,7 @@ export class DispatchProductService {
 
   async findOne(id: number): Promise<DispatchProduct> {
     const result = await this.dispatchProductRepository.findOne({
-      where: {id: id},
+      where: {id_dispatch_product: id},
     })
     return result
   }

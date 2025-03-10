@@ -30,7 +30,7 @@ export class MotiveDevolutionResolver {
     @Args('motiveDevolution') updateMotiveDevolutionInput: UpdateMotiveDevolutionInput
   ) {
     return this.motiveDevolutionService.update(
-      updateMotiveDevolutionInput.id,
+      updateMotiveDevolutionInput.id_motive_devolution,
       updateMotiveDevolutionInput
     )
   }

@@ -7,5 +7,5 @@ export class UpdateFavoriteProductInput extends PartialType(CreateFavoriteProduc
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_favorite_product: number
 }

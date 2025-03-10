@@ -1,9 +1,9 @@
 import {HttpException, HttpStatus, Injectable} from '@nestjs/common'
+import {InjectRepository} from '@nestjs/typeorm'
+import {Repository, UpdateResult} from 'typeorm'
 // import {CreateCustomizationInput} from './dto/create-customization.input'
 // import {UpdateCustomizationInput} from './dto/update-customization.input'
 import {Customization} from '../entities/customization.entity'
-import {Repository, UpdateResult} from 'typeorm'
-import {InjectRepository} from '@nestjs/typeorm'
 
 @Injectable()
 export class CustomizationService {
@@ -30,7 +30,7 @@ export class CustomizationService {
   // }
 
   async delete(id: number): Promise<UpdateResult> {
-    const result = await this.customizationRepository.softDelete({id: id})
+    const result = await this.customizationRepository.softDelete({id_customization: id})
 
     if (result.affected === 0) {
       throw new HttpException(
@@ -42,7 +42,7 @@ export class CustomizationService {
   }
 
   async restore(id: number) {
-    const result = await this.customizationRepository.recover({id: id})
+    const result = await this.customizationRepository.recover({id_customization: id})
     if (result.delete_at === undefined) {
       throw new HttpException(
         {message: 'The customization does not exist or could not be restored!'},
@@ -86,7 +86,7 @@ export class CustomizationService {
 
   async findOne(id: number): Promise<Customization> {
     const result = await this.customizationRepository.findOne({
-      where: {id: id},
+      where: {id_customization: id},
     })
     return result
   }

@@ -32,7 +32,9 @@ export class DispatchDetailsService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.dispatchDetailsRepository.softDelete({id: id})
+      const result: UpdateResult = await this.dispatchDetailsRepository.softDelete({
+        id_dispatch_detail: id,
+      })
 
       if (result.affected === 0) {
         throw new HttpException(
@@ -48,7 +50,7 @@ export class DispatchDetailsService {
 
   async restore(id: number): Promise<DispatchDetail> {
     try {
-      const result = await this.dispatchDetailsRepository.recover({id: id})
+      const result = await this.dispatchDetailsRepository.recover({id_dispatch_detail: id})
       if (result.delete_at === undefined) {
         throw new HttpException(
           {message: 'dispatch details does not exist or could not be restored!'},
@@ -88,7 +90,7 @@ export class DispatchDetailsService {
 
   async findOne(id: number): Promise<DispatchDetail> {
     const result = await this.dispatchDetailsRepository.findOne({
-      where: {id: id},
+      where: {id_dispatch_detail: id},
     })
     return result
   }

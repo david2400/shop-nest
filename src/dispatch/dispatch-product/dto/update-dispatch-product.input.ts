@@ -7,5 +7,5 @@ export class UpdateDispatchProductInput extends PartialType(CreateDispatchProduc
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_dispatch_product: number
 }

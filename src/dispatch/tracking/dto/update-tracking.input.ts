@@ -7,5 +7,5 @@ export class UpdateTrackingInput extends PartialType(CreateTrackingInput) {
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_trancking: number
 }

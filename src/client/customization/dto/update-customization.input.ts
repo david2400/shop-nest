@@ -7,5 +7,5 @@ export class UpdateCustomizationInput extends PartialType(CreateCustomizationInp
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_customization: number
 }

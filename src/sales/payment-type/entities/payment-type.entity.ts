@@ -5,9 +5,9 @@ import {Column, Entity, PrimaryGeneratedColumn} from 'typeorm'
 @ObjectType()
 @Entity('payment_type')
 export class PaymentType extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id_payment_type'})
   @Field(() => ID)
-  id: number
+  id_payment_type: number
 
   @Column({
     type: 'varchar',

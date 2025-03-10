@@ -56,7 +56,9 @@ export class OrderDevolutionDetailsService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.devolutionRepository.softDelete({id: id})
+      const result: UpdateResult = await this.devolutionRepository.softDelete({
+        id_order_devolution_detail: id,
+      })
 
       if (result.affected === 0) {
         throw new HttpException(
@@ -72,7 +74,7 @@ export class OrderDevolutionDetailsService {
 
   async restore(id: number): Promise<OrderDevolutionDetail> {
     try {
-      const result = await this.devolutionRepository.recover({id: id})
+      const result = await this.devolutionRepository.recover({id_order_devolution_detail: id})
       if (result.delete_at === undefined) {
         throw new HttpException(
           {message: 'OrderDevolutionDetail does not exist or could not be restored!'},
@@ -110,7 +112,7 @@ export class OrderDevolutionDetailsService {
 
   async findOne(id: number): Promise<OrderDevolutionDetail> {
     const result = await this.devolutionRepository.findOne({
-      where: {id: id},
+      where: {id_order_devolution_detail: id},
     })
     return result
   }

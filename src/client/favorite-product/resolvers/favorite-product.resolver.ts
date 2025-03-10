@@ -18,12 +18,12 @@ export class FavoriteProductResolver {
   //   return this.favoriteProductService.createFavorite(createFavoriteProductInput)
   // }
 
-  // @Query(() => [FavoriteProduct], {name: 'favoriteProduct'})
+  // @Query(() => [FavoriteProduct])
   // findAll() {
   //   return this.favoriteProductService.findAll()
   // }
 
-  // @Query(() => FavoriteProduct, {name: 'favoriteProduct'})
+  // @Query(() => FavoriteProduct)
   // findOne(@Args('id', {type: () => Int}) id: number) {
   //   return this.favoriteProductService.findOne(id)
   // }

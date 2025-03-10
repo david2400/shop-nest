@@ -6,9 +6,9 @@ import {Product} from '../../product/entities/product.entity'
 @Entity('supplier')
 @ObjectType()
 export class Supplier extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id_supplier'})
   @Field(() => ID)
-  id: number
+  id_supplier: number
 
   @Column({
     type: 'varchar',

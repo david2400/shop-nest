@@ -25,7 +25,7 @@ export class OrderResolver {
 
   @Mutation(() => Order)
   updateOrder(@Args('order') updateOrderInput: UpdateOrderInput) {
-    return this.orderService.update(updateOrderInput.id, updateOrderInput)
+    return this.orderService.update(updateOrderInput.id_order, updateOrderInput)
   }
 
   @Mutation(() => Order)

@@ -9,5 +9,5 @@ export class UpdateOrderDevolutionDetailInput extends PartialType(
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_order_devolution_detail: number
 }

@@ -13,19 +13,19 @@ export class CombosResolver {
   //   return this.combosService.create(createComboInput)
   // }
 
-  @Query(() => [Combo], {name: 'combos'})
-  findAll() {
+  @Query(() => [Combo])
+  findAllCombo() {
     return this.combosService.findAll()
   }
 
-  @Query(() => Combo, {name: 'combo'})
-  findOne(@Args('id', {type: () => Int}) id: number) {
+  @Query(() => Combo)
+  findOneCombo(@Args('id', {type: () => Int}) id: number) {
     return this.combosService.findOne(id)
   }
 
   @Mutation(() => Combo)
   updateCombo(@Args('updateComboInput') updateComboInput: UpdateComboInput) {
-    return this.combosService.update(updateComboInput.id, updateComboInput)
+    return this.combosService.update(updateComboInput.id_combo, updateComboInput)
   }
 
   @Mutation(() => Combo)

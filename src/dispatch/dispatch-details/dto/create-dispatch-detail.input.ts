@@ -1,5 +1,16 @@
 import {BaseDto} from '@/common/domain/dto/base.abstract.dto'
-import {InputType} from '@nestjs/graphql'
+import {Field, InputType, Int} from '@nestjs/graphql'
+import {IsNotEmpty, IsNumber} from 'class-validator'
 
 @InputType()
-export class CreateDispatchDetailInput extends BaseDto {}
+export class CreateDispatchDetailInput extends BaseDto {
+  @IsNumber()
+  @IsNotEmpty()
+  @Field(() => Int, {description: 'Ruta de la categoria categoria'})
+  product_id: number
+
+  @IsNumber()
+  @IsNotEmpty()
+  @Field(() => Int, {description: 'Ruta de la categoria categoria'})
+  dispatch_product_id: number
+}

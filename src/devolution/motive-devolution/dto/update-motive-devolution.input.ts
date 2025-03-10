@@ -7,5 +7,5 @@ export class UpdateMotiveDevolutionInput extends PartialType(CreateMotiveDevolut
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_motive_devolution: number
 }

@@ -36,7 +36,7 @@ export class SupplierService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.supplierRepository.softDelete({id: id})
+      const result: UpdateResult = await this.supplierRepository.softDelete({id_supplier: id})
       if (result.affected === 0) {
         throw new NotFoundException('The supplier does not exist or could not be deleted')
       }
@@ -48,7 +48,7 @@ export class SupplierService {
 
   async restore(id: number) {
     try {
-      const result = await this.supplierRepository.recover({id: id})
+      const result = await this.supplierRepository.recover({id_supplier: id})
       if (result.delete_at === undefined) {
         throw new NotFoundException('The supplier does not exist or could not be restored')
       }
@@ -94,7 +94,7 @@ export class SupplierService {
   async findOne(id: number): Promise<Supplier> {
     try {
       const result = await this.supplierRepository.findOne({
-        where: {id: id},
+        where: {id_supplier: id},
       })
       return result
     } catch (error) {

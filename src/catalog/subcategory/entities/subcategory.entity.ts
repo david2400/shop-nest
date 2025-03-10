@@ -7,9 +7,9 @@ import {Product} from '@/src/inventory/product/entities/product.entity'
 @Entity('subcategory')
 @ObjectType()
 export class Subcategory extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id_subcategory'})
   @Field(() => ID)
-  id: number
+  id_subcategory: number
 
   @Column({
     type: 'varchar',
@@ -35,8 +35,9 @@ export class Subcategory extends BaseEntity {
     cascade: true,
     lazy: true,
     persistence: false,
+    eager: true,
   })
-  @JoinColumn([{name: 'category_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'category_id'}])
   category: Category
 
   @OneToMany(() => Product, (product) => product.subcategory, {

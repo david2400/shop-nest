@@ -1,6 +1,7 @@
-import {Field} from '@nestjs/graphql'
+import {Field, InputType} from '@nestjs/graphql'
 import {IsOptional, IsDate} from 'class-validator'
 
+@InputType({isAbstract: true})
 export class BaseDto {
   @IsOptional()
   @IsDate()

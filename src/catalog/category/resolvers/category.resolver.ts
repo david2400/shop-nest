@@ -25,7 +25,7 @@ export class CategoryResolver {
 
   @Mutation(() => Category)
   updateCategory(@Args('category') updateCategoryInput: UpdateCategoryInput) {
-    return this.categoryService.update(updateCategoryInput.id, updateCategoryInput)
+    return this.categoryService.update(updateCategoryInput.id_category, updateCategoryInput)
   }
 
   @Mutation(() => Category)

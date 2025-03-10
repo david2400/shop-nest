@@ -38,7 +38,7 @@ export class SubcategoryService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.subcategoryRepository.softDelete({id: id})
+      const result: UpdateResult = await this.subcategoryRepository.softDelete({id_subcategory: id})
 
       if (result.affected === 0) {
         throw new BadRequestException('subcategory does not exist or could not be deleted')
@@ -51,7 +51,7 @@ export class SubcategoryService {
 
   async restore(id: number) {
     try {
-      const result: Subcategory = await this.subcategoryRepository.recover({id: id})
+      const result: Subcategory = await this.subcategoryRepository.recover({id_subcategory: id})
       if (result.delete_at === undefined) {
         throw new NotFoundException('subcategory does not exist or could not be restored')
       }
@@ -99,7 +99,7 @@ export class SubcategoryService {
   async findOne(id: number) {
     try {
       const result = await this.subcategoryRepository.findOne({
-        where: {id: id},
+        where: {id_subcategory: id},
       })
       return result
     } catch (error) {

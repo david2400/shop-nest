@@ -8,5 +8,5 @@ export class UpdateBrandInput extends PartialType(CreateBrandInput) {
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_brand: number
 }

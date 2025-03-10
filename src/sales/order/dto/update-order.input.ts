@@ -7,5 +7,5 @@ export class UpdateOrderInput extends PartialType(CreateOrderInput) {
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  id: number
+  readonly id_order: number
 }

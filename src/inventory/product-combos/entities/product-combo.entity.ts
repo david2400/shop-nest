@@ -7,9 +7,9 @@ import {Combo} from '../../combos/entities/combo.entity'
 @Entity('product_combo')
 @ObjectType()
 export class ProductCombo extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id_product_combo'})
   @Field(() => ID)
-  id: number
+  id_product_combo: number
 
   @Column({
     type: 'int',
@@ -19,7 +19,7 @@ export class ProductCombo extends BaseEntity {
   quantity: number
 
   @Column({
-    type: 'int',
+    type: 'bigint',
     nullable: false,
     unsigned: true,
   })
@@ -31,11 +31,11 @@ export class ProductCombo extends BaseEntity {
     lazy: true,
     persistence: false,
   })
-  @JoinColumn([{name: 'product_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'product_id'}])
   product: Product
 
   @Column({
-    type: 'int',
+    type: 'bigint',
     nullable: false,
     unsigned: true,
   })
@@ -47,6 +47,6 @@ export class ProductCombo extends BaseEntity {
     lazy: true,
     persistence: false,
   })
-  @JoinColumn([{name: 'combo_id', referencedColumnName: 'id'}])
+  @JoinColumn([{name: 'combo_id'}])
   combo: Combo
 }

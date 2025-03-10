@@ -29,7 +29,10 @@ export class OrderDevolutionResolver {
   updateOrderDevolution(
     @Args('devolution') updateOrderDevolutionInput: UpdateOrderDevolutionInput
   ) {
-    return this.devolutionService.update(updateOrderDevolutionInput.id, updateOrderDevolutionInput)
+    return this.devolutionService.update(
+      updateOrderDevolutionInput.id_order_devolution,
+      updateOrderDevolutionInput
+    )
   }
 
   @Mutation(() => OrderDevolution)

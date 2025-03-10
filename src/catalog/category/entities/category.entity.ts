@@ -8,9 +8,9 @@ import {Product} from '@modules/inventory/product/entities/product.entity'
 @Entity('category')
 @ObjectType()
 export class Category extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'int', unsigned: true, name: 'id_category'})
   @Field(() => ID)
-  id: number
+  id_category: number
 
   @Column({
     type: 'varchar',
@@ -27,7 +27,6 @@ export class Category extends BaseEntity {
   slug: string
 
   @OneToMany(() => Subcategory, (subcategory) => subcategory.category, {
-    eager: true,
     lazy: true,
   })
   subcategories: Subcategory[]

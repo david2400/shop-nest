@@ -6,9 +6,9 @@ import {Column, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn} from 'typ
 @Entity('customization')
 @ObjectType()
 export class Customization extends BaseEntity {
-  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id'})
+  @PrimaryGeneratedColumn({type: 'bigint', unsigned: true, name: 'id_customization'})
   @Field(() => ID)
-  id: number
+  id_customization: number
 
   @Column({
     type: 'decimal',
@@ -49,7 +49,7 @@ export class Customization extends BaseEntity {
     lazy: true,
   })
   @JoinTable({
-    name: 'CustomizationProduct',
+    name: 'customization_product',
     joinColumn: {
       name: 'customization_id',
     },

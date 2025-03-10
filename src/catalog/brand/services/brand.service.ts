@@ -53,7 +53,7 @@ export class BrandService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.brandRepository.softDelete({id: id})
+      const result: UpdateResult = await this.brandRepository.softDelete({id_brand: id})
 
       if (result.affected === 0) {
         throw new HttpException(
@@ -69,7 +69,7 @@ export class BrandService {
 
   async restore(id: number): Promise<Brand> {
     try {
-      const result = await this.brandRepository.recover({id: id})
+      const result = await this.brandRepository.recover({id_brand: id})
       if (result.delete_at === undefined) {
         throw new HttpException(
           {message: 'Brand does not exist or could not be restored!'},
@@ -117,7 +117,7 @@ export class BrandService {
 
   async findOne(id: number): Promise<Brand> {
     const result = await this.brandRepository.findOne({
-      where: {id: id},
+      where: {id_brand: id},
     })
     return result
   }

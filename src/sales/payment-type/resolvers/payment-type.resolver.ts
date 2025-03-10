@@ -25,7 +25,10 @@ export class PaymentTypeResolver {
 
   @Mutation(() => PaymentType)
   updatePaymentType(@Args('paymentType') updatePaymentTypeInput: UpdatePaymentTypeInput) {
-    return this.paymentTypeService.update(updatePaymentTypeInput.id, updatePaymentTypeInput)
+    return this.paymentTypeService.update(
+      updatePaymentTypeInput.id_payment_type,
+      updatePaymentTypeInput
+    )
   }
 
   @Mutation(() => PaymentType)

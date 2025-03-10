@@ -7,5 +7,5 @@ export class UpdateProductComboInput extends PartialType(CreateProductComboInput
   @IsUUID()
   @IsOptional()
   @Field(() => Int)
-  id: number
+  id_product_combo: number
 }

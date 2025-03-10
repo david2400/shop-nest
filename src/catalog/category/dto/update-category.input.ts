@@ -7,5 +7,5 @@ export class UpdateCategoryInput extends PartialType(CreateCategoryInput) {
   @IsUUID()
   @IsOptional()
   @Field(() => ID)
-  readonly id: number
+  readonly id_category: number
 }

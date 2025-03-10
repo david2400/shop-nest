@@ -25,7 +25,10 @@ export class SubcategoryResolver {
 
   @Mutation(() => Subcategory)
   updateSubcategory(@Args('subcategory') updateSubcategoryInput: UpdateSubcategoryInput) {
-    return this.subcategoryService.update(updateSubcategoryInput.id, updateSubcategoryInput)
+    return this.subcategoryService.update(
+      updateSubcategoryInput.id_subcategory,
+      updateSubcategoryInput
+    )
   }
 
   @Mutation(() => Subcategory)

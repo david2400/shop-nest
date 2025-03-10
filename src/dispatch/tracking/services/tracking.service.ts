@@ -31,7 +31,7 @@ export class TrackingService {
 
   async delete(id: number): Promise<UpdateResult> {
     try {
-      const result: UpdateResult = await this.trackingRepository.softDelete({id: id})
+      const result: UpdateResult = await this.trackingRepository.softDelete({id_trancking: id})
 
       if (result.affected === 0) {
         throw new HttpException(
@@ -47,7 +47,7 @@ export class TrackingService {
 
   async restore(id: number): Promise<Tracking> {
     try {
-      const result: Tracking = await this.trackingRepository.recover({id: id})
+      const result: Tracking = await this.trackingRepository.recover({id_trancking: id})
       if (result.delete_at === undefined) {
         throw new HttpException(
           {message: 'Tracking does not exist or could not be restored!'},
@@ -84,7 +84,7 @@ export class TrackingService {
 
   async findOne(id: number): Promise<Tracking> {
     const result = await this.trackingRepository.findOne({
-      where: {id: id},
+      where: {id_trancking: id},
     })
     return result
   }
