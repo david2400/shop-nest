@@ -4,6 +4,7 @@ import {Repository, UpdateResult} from 'typeorm'
 import {MotiveDevolution} from '../entities/motive-devolution.entity'
 import {CreateMotiveDevolutionInput} from '../dto/create-motive-devolution.input'
 import {UpdateMotiveDevolutionInput} from '../dto/update-motive-devolution.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class MotiveDevolutionService {
@@ -33,7 +34,7 @@ export class MotiveDevolutionService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.motiveDevolutionRepository.softDelete({
         id_motive_devolution: id,
@@ -66,7 +67,10 @@ export class MotiveDevolutionService {
     }
   }
 
-  async update(id: number, motiveDevolution: UpdateMotiveDevolutionInput): Promise<UpdateResult> {
+  async update(
+    id: number,
+    motiveDevolution: UpdateMotiveDevolutionInput
+  ): Promise<UpdateResultDto> {
     try {
       const newMotiveDevolution: MotiveDevolution =
         await this.motiveDevolutionRepository.findOneById(id)

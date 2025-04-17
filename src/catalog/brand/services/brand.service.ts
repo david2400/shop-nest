@@ -4,6 +4,9 @@ import {Repository, UpdateResult} from 'typeorm'
 import {Brand} from '@modules/catalog/brand/entities/brand.entity'
 import {CreateBrandInput} from '@modules/catalog/brand/dto/create-brand.input'
 import {UpdateBrandInput} from '@modules/catalog/brand/dto/update-brand.input'
+import {Mapper} from '@/common/mapper'
+import {BrandInput} from '../dto/brand.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class BrandService {
@@ -12,46 +15,20 @@ export class BrandService {
     private readonly brandRepository: Repository<Brand>
   ) {}
 
-  // async createBrand(brand: CreateBrandInput): Promise<InsertResult> {
-  //   try {
-  //     console.log(brand)
-  //     const newBrand: Brand = this.brandRepository.create(brand)
-
-  //     console.log(newBrand)
-  //     const result: InsertResult = await this.brandRepository.upsert(newBrand, {
-  //       conflictPaths: {
-  //         name: true,
-  //       },
-  //     })
-  //     console.log(result)
-  //     if (result.raw.affectedRows === 0) {
-  //       throw new ConflictException('Brand with the same name already exists')
-  //     }
-
-  //     return result
-  //   } catch (error) {
-  //     return error
-  //   }
-  // }
-
-  async createBrand(brand: CreateBrandInput): Promise<Brand> {
+  async createBrand(brand: CreateBrandInput): Promise<BrandInput> {
     try {
-      // const result = await this.findOneByName(brand)
-
-      // if (result.length != 0) {
-      //   throw new BadRequestException('Brand already registered')
-      // }
       const newBrand: Brand = this.brandRepository.create(brand)
 
       const results: Brand = await this.brandRepository.save(newBrand)
+      const brandDto = Mapper.create().entityToDto(results, BrandInput)
 
-      return results
+      return brandDto
     } catch (error) {
       return error
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.brandRepository.softDelete({id_brand: id})
 
@@ -61,13 +38,15 @@ export class BrandService {
           HttpStatus.NOT_FOUND
         )
       }
+      // const newResult = Mapper.create().entityToDto(result, UpdateResultDto)
+      console.log(result)
       return result
     } catch (error) {
       return error
     }
   }
 
-  async restore(id: number): Promise<Brand> {
+  async restore(id: number): Promise<BrandInput> {
     try {
       const result = await this.brandRepository.recover({id_brand: id})
       if (result.delete_at === undefined) {
@@ -76,13 +55,15 @@ export class BrandService {
           HttpStatus.NOT_FOUND
         )
       }
-      return result
+      const brandDto = Mapper.create().entityToDto(result, BrandInput)
+      console.log(brandDto)
+      return brandDto
     } catch (error) {
       return error
     }
   }
 
-  async update(id: number, brand: UpdateBrandInput): Promise<UpdateResult> {
+  async update(id: number, brand: UpdateBrandInput): Promise<UpdateResultDto> {
     try {
       const newBrand: Brand = await this.brandRepository.findOneById(id)
       if (!newBrand) {

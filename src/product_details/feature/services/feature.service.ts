@@ -4,6 +4,7 @@ import {UpdateFeatureInput} from '../dto/update-feature.input'
 import {Feature} from '../entities/feature.entity'
 import {Repository, UpdateResult} from 'typeorm'
 import {InjectRepository} from '@nestjs/typeorm'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class FeatureService {
@@ -51,7 +52,7 @@ export class FeatureService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.featureRepository.softDelete({
         id_feature: id,
@@ -86,7 +87,7 @@ export class FeatureService {
     }
   }
 
-  async update(id: number, productFeature: UpdateFeatureInput): Promise<UpdateResult> {
+  async update(id: number, productFeature: UpdateFeatureInput): Promise<UpdateResultDto> {
     try {
       const newProductFeature: Feature = await this.featureRepository.findOneById(id)
       if (!newProductFeature) {

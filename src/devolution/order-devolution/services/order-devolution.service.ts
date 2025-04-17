@@ -4,6 +4,7 @@ import {Repository, UpdateResult} from 'typeorm'
 import {CreateOrderDevolutionInput} from '../dto/create-order-devolution.input'
 import {UpdateOrderDevolutionInput} from '../dto/update-order-devolution.input'
 import {OrderDevolution} from '../entities/order-devolution.entity'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class OrderDevolutionService {
@@ -29,7 +30,7 @@ export class OrderDevolutionService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.devolutionRepository.softDelete({
         id_order_devolution: id,
@@ -62,7 +63,7 @@ export class OrderDevolutionService {
     }
   }
 
-  async update(id: number, devolution: UpdateOrderDevolutionInput): Promise<UpdateResult> {
+  async update(id: number, devolution: UpdateOrderDevolutionInput): Promise<UpdateResultDto> {
     try {
       const newOrderDevolution: OrderDevolution = await this.devolutionRepository.findOneById(id)
       if (!newOrderDevolution) {

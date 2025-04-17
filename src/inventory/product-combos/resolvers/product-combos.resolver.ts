@@ -3,6 +3,7 @@ import {ProductCombosService} from '../services/product-combos.service'
 import {ProductCombo} from '../entities/product-combo.entity'
 // import {CreateProductComboInput} from '../dto/create-product-combo.input'
 import {UpdateProductComboInput} from '../dto/update-product-combo.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => ProductCombo)
 export class ProductCombosResolver {
@@ -33,7 +34,7 @@ export class ProductCombosResolver {
     )
   }
 
-  @Mutation(() => ProductCombo)
+  @Mutation(() => UpdateResultDto)
   removeProductCombo(@Args('id', {type: () => Int}) id: number) {
     return this.productCombosService.delete(id)
   }

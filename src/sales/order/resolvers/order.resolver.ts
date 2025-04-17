@@ -3,6 +3,7 @@ import {OrderService} from '../services/order.service'
 import {Order} from '../entities/order.entity'
 import {CreateOrderInput} from '../dto/create-order.input'
 import {UpdateOrderInput} from '../dto/update-order.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => Order)
 export class OrderResolver {
@@ -28,7 +29,7 @@ export class OrderResolver {
     return this.orderService.update(updateOrderInput.id_order, updateOrderInput)
   }
 
-  @Mutation(() => Order)
+  @Mutation(() => UpdateResultDto)
   removeOrder(@Args('id', {type: () => Int}) id: number) {
     return this.orderService.delete(id)
   }

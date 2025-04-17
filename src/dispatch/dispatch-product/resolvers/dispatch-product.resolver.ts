@@ -3,6 +3,7 @@ import {DispatchProduct} from '../entities/dispatch-product.entity'
 import {CreateDispatchProductInput} from '../dto/create-dispatch-product.input'
 import {UpdateDispatchProductInput} from '../dto/update-dispatch-product.input'
 import {DispatchProductService} from '../services/dispatch-product.service'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => DispatchProduct)
 export class DispatchProductResolver {
@@ -10,9 +11,9 @@ export class DispatchProductResolver {
 
   @Mutation(() => DispatchProduct)
   createDispatchProduct(
-    @Args('dispatchProduct') createDispatchProductInput: CreateDispatchProductInput
+    @Args('dispatchProduct') createDispatchProduct: CreateDispatchProductInput
   ) {
-    return this.dispatchProductService.createDispatchProduct(createDispatchProductInput)
+    return this.dispatchProductService.createDispatchProduct(createDispatchProduct)
   }
 
   @Query(() => [DispatchProduct])
@@ -27,15 +28,15 @@ export class DispatchProductResolver {
 
   @Mutation(() => DispatchProduct)
   updateDispatchProduct(
-    @Args('dispatchProduct') updateDispatchProductInput: UpdateDispatchProductInput
+    @Args('dispatchProduct') updateDispatchProduct: UpdateDispatchProductInput
   ) {
     return this.dispatchProductService.update(
-      updateDispatchProductInput.id_dispatch_product,
-      updateDispatchProductInput
+      updateDispatchProduct.id_dispatch_product,
+      updateDispatchProduct
     )
   }
 
-  @Mutation(() => DispatchProduct)
+  @Mutation(() => UpdateResultDto)
   removeDispatchProduct(@Args('id', {type: () => Int}) id: number) {
     return this.dispatchProductService.delete(id)
   }

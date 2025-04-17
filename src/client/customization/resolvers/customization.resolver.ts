@@ -1,6 +1,7 @@
 import {Resolver, Query, Mutation, Args, Int} from '@nestjs/graphql'
 import {CustomizationService} from '../services/customization.service'
 import {Customization} from '../entities/customization.entity'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 // import {CreateCustomizationInput} from '../dto/create-customization.input'
 // import {UpdateCustomizationInput} from '../dto/update-customization.input'
 
@@ -32,7 +33,7 @@ export class CustomizationResolver {
   //   return this.customizationService.update(updateCustomizationInput.id, updateCustomizationInput)
   // }
 
-  @Mutation(() => Customization)
+  @Mutation(() => UpdateResultDto)
   removeCustomization(@Args('id', {type: () => Int}) id: number) {
     return this.customizationService.delete(id)
   }

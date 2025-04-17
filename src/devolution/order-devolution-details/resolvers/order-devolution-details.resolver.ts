@@ -3,6 +3,7 @@ import {OrderDevolutionDetailsService} from '../services/order-devolution-detail
 import {OrderDevolutionDetail} from '../entities/order-devolution-detail.entity'
 import {CreateOrderDevolutionDetailInput} from '../dto/create-order-devolution-detail.input'
 import {UpdateOrderDevolutionDetailInput} from '../dto/update-order-devolution-detail.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => OrderDevolutionDetail)
 export class OrderDevolutionDetailsResolver {
@@ -37,7 +38,7 @@ export class OrderDevolutionDetailsResolver {
     )
   }
 
-  @Mutation(() => OrderDevolutionDetail)
+  @Mutation(() => UpdateResultDto)
   removeOrderDevolutionDetail(@Args('id', {type: () => Int}) id: number) {
     return this.orderDevolutionDetailsService.delete(id)
   }

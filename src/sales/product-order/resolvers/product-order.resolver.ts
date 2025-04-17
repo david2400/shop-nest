@@ -3,6 +3,7 @@ import {ProductOrderService} from '../services/product-order.service'
 import {ProductOrder} from '../entities/product-order.entity'
 // import {CreateProductOrderInput} from '../dto/create-product-order.input'
 import {UpdateProductOrderInput} from '../dto/update-product-order.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => ProductOrder)
 export class ProductOrderResolver {
@@ -33,7 +34,7 @@ export class ProductOrderResolver {
     )
   }
 
-  @Mutation(() => ProductOrder)
+  @Mutation(() => UpdateResultDto)
   removeProductOrder(@Args('id', {type: () => Int}) id: number) {
     return this.productOrderService.delete(id)
   }

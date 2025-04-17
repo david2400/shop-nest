@@ -4,6 +4,7 @@ import {InjectRepository} from '@nestjs/typeorm'
 import {DispatchProduct} from '@modules/dispatch/dispatch-product/entities/dispatch-product.entity'
 import {CreateDispatchProductInput} from '@modules/dispatch/dispatch-product/dto/create-dispatch-product.input'
 import {UpdateDispatchProductInput} from '@modules/dispatch/dispatch-product/dto/update-dispatch-product.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class DispatchProductService {
@@ -32,7 +33,7 @@ export class DispatchProductService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.dispatchProductRepository.softDelete({
         id_dispatch_product: id,
@@ -65,7 +66,7 @@ export class DispatchProductService {
     }
   }
 
-  async update(id: number, dispatchProduct: UpdateDispatchProductInput): Promise<UpdateResult> {
+  async update(id: number, dispatchProduct: UpdateDispatchProductInput): Promise<UpdateResultDto> {
     try {
       const newDispatchProduct: DispatchProduct =
         await this.dispatchProductRepository.findOneById(id)

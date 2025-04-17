@@ -3,6 +3,7 @@ import {SubcategoryService} from '../services/subcategory.service'
 import {CreateSubcategoryInput} from '../dto/create-subcategory.input'
 import {UpdateSubcategoryInput} from '../dto/update-subcategory.input'
 import {Subcategory} from '../entities/subcategory.entity'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => Subcategory)
 export class SubcategoryResolver {
@@ -31,7 +32,7 @@ export class SubcategoryResolver {
     )
   }
 
-  @Mutation(() => Subcategory)
+  @Mutation(() => UpdateResultDto)
   removeSubcategory(@Args('id', {type: () => Int}) id: number) {
     return this.subcategoryService.delete(id)
   }

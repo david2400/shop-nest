@@ -2,6 +2,7 @@ import {Resolver, Query, Mutation, Args} from '@nestjs/graphql'
 import {FeatureService} from '../services/feature.service'
 import {CreateFeatureInput} from '../dto/create-feature.input'
 import {UpdateFeatureInput} from '../dto/update-feature.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver('Feature')
 export class FeatureResolver {
@@ -27,7 +28,7 @@ export class FeatureResolver {
     return this.featureService.update(updateFeatureInput.id_feature, updateFeatureInput)
   }
 
-  @Mutation('removeFeature')
+  @Mutation(() => UpdateResultDto)
   remove(@Args('id') id: number) {
     return this.featureService.delete(id)
   }

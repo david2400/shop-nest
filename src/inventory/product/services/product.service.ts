@@ -10,6 +10,8 @@ import {InjectRepository} from '@nestjs/typeorm'
 import {Product} from '../entities/product.entity'
 import {CreateProductInput} from '../dto/create-product.input'
 import {UpdateProductInput} from '../dto/update-product.input'
+import {IPaginationOptions, paginate, Pagination} from 'nestjs-typeorm-paginate'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class ProductService {
@@ -34,7 +36,7 @@ export class ProductService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.productRepository.softDelete({id_product: id})
       if (result.affected === 0) {
@@ -58,7 +60,7 @@ export class ProductService {
     }
   }
 
-  async update(id: number, product: UpdateProductInput): Promise<UpdateResult> {
+  async update(id: number, product: UpdateProductInput): Promise<UpdateResultDto> {
     try {
       const newProduct: Product = await this.productRepository.findOneById(id)
 
@@ -72,9 +74,11 @@ export class ProductService {
       this.productRepository.merge(newProduct, product)
 
       const result: UpdateResult = await this.productRepository.update(id, newProduct)
-      // if (result.affected === 0) {
-      //   throw new NotFoundException('subcategory does not exist or could not be modify')
-      // }
+
+      if (result.affected === 0) {
+        throw new NotFoundException('product does not exist or could not be modify')
+      }
+
       return result
     } catch (error) {
       return error
@@ -103,10 +107,11 @@ export class ProductService {
     }
   }
 
-  async findAll() {
+  async findAll(options: IPaginationOptions): Promise<Pagination<Product>> {
     try {
-      const result = await this.productRepository.find({})
-      return result
+      const queryBuilder = this.productRepository.createQueryBuilder()
+
+      return paginate<Product>(queryBuilder, options)
     } catch (error) {
       return error
     }

@@ -7,10 +7,10 @@ export class CreateDispatchDetailInput extends BaseDto {
   @IsNumber()
   @IsNotEmpty()
   @Field(() => Int, {description: 'Ruta de la categoria categoria'})
-  product_id: number
+  dispatch_product_id: number
 
   @IsNumber()
   @IsNotEmpty()
   @Field(() => Int, {description: 'Ruta de la categoria categoria'})
-  dispatch_product_id: number
+  product_order_id: number
 }

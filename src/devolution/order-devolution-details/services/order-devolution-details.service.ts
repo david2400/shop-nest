@@ -4,6 +4,7 @@ import {InjectRepository} from '@nestjs/typeorm'
 import {CreateOrderDevolutionDetailInput} from '../dto/create-order-devolution-detail.input'
 import {UpdateOrderDevolutionDetailInput} from '../dto/update-order-devolution-detail.input'
 import {OrderDevolutionDetail} from '../entities/order-devolution-detail.entity'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class OrderDevolutionDetailsService {
@@ -54,7 +55,7 @@ export class OrderDevolutionDetailsService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.devolutionRepository.softDelete({
         id_order_devolution_detail: id,
@@ -87,7 +88,7 @@ export class OrderDevolutionDetailsService {
     }
   }
 
-  async update(id: number, devolution: UpdateOrderDevolutionDetailInput): Promise<UpdateResult> {
+  async update(id: number, devolution: UpdateOrderDevolutionDetailInput): Promise<UpdateResultDto> {
     try {
       const newOrderDevolution: OrderDevolutionDetail =
         await this.devolutionRepository.findOneById(id)

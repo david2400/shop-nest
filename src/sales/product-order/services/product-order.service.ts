@@ -6,6 +6,7 @@ import {ProductOrder} from '../entities/product-order.entity'
 // import {ProductService} from '@modules/inventory/product/services/product.service'
 // import {CreateProductOrderInput} from '../dto/create-product-order.input'
 import {UpdateProductOrderInput} from '../dto/update-product-order.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class ProductOrderService {
@@ -30,7 +31,7 @@ export class ProductOrderService {
   //   }
   // }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.productOrderRepository.softDelete({
         id_product_order: id,
@@ -56,7 +57,7 @@ export class ProductOrderService {
     }
   }
 
-  async update(id: number, productOrder: UpdateProductOrderInput): Promise<UpdateResult> {
+  async update(id: number, productOrder: UpdateProductOrderInput): Promise<UpdateResultDto> {
     try {
       const newProductOrder: ProductOrder = await this.productOrderRepository.findOneById(id)
       if (!newProductOrder) {

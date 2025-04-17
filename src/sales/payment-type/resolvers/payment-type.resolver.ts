@@ -3,6 +3,7 @@ import {PaymentTypeService} from '../services/payment-type.service'
 import {PaymentType} from '../entities/payment-type.entity'
 import {CreatePaymentTypeInput} from '../dto/create-payment-type.input'
 import {UpdatePaymentTypeInput} from '../dto/update-payment-type.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => PaymentType)
 export class PaymentTypeResolver {
@@ -31,7 +32,7 @@ export class PaymentTypeResolver {
     )
   }
 
-  @Mutation(() => PaymentType)
+  @Mutation(() => UpdateResultDto)
   removePaymentType(@Args('id', {type: () => Int}) id: number) {
     return this.paymentTypeService.delete(id)
   }

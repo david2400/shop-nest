@@ -3,6 +3,7 @@ import {CombosService} from '../services/combos.service'
 import {Combo} from '../entities/combo.entity'
 // import {CreateComboInput} from '../dto/create-combo.input'
 import {UpdateComboInput} from '../dto/update-combo.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => Combo)
 export class CombosResolver {
@@ -28,7 +29,7 @@ export class CombosResolver {
     return this.combosService.update(updateComboInput.id_combo, updateComboInput)
   }
 
-  @Mutation(() => Combo)
+  @Mutation(() => UpdateResultDto)
   removeCombo(@Args('id', {type: () => Int}) id: number) {
     return this.combosService.delete(id)
   }

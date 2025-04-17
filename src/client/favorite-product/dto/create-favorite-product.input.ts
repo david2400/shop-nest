@@ -5,6 +5,10 @@ import {IsNumber} from 'class-validator'
 export class CreateFavoriteProductInput {
   @IsNumber()
   @Field(() => Int)
+  client_id: number
+
+  @IsNumber()
+  @Field(() => Int)
   product_id: number
 
   // @ValidateNested()

@@ -4,6 +4,7 @@ import {UpdateComboInput} from '../dto/update-combo.input'
 import {Combo} from '../entities/combo.entity'
 import {Repository, UpdateResult} from 'typeorm'
 import {InjectRepository} from '@nestjs/typeorm'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class CombosService {
@@ -35,7 +36,7 @@ export class CombosService {
   //   return results
   // }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     const result = await this.comboRepository.softDelete({id_combo: id})
     if (result.affected === 0) {
       throw new HttpException(
@@ -57,9 +58,9 @@ export class CombosService {
     return result
   }
 
-  async update(id: number, product: UpdateComboInput): Promise<UpdateResult> {
+  async update(id: number, product: UpdateComboInput): Promise<UpdateResultDto> {
     const newProduct = this.comboRepository.create(product)
-    const result = await this.comboRepository.update({id_combo: id}, newProduct)
+    const result: UpdateResult = await this.comboRepository.update({id_combo: id}, newProduct)
     if (result.affected === 0) {
       throw new HttpException(
         {message: 'The combo does not exist or could not be modify!'},

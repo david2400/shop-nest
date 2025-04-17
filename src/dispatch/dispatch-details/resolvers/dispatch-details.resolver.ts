@@ -3,6 +3,7 @@ import {DispatchDetailsService} from '../services/dispatch-details.service'
 import {DispatchDetail} from '../entities/dispatch-detail.entity'
 import {CreateDispatchDetailInput} from '../dto/create-dispatch-detail.input'
 import {UpdateDispatchDetailInput} from '../dto/update-dispatch-detail.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => DispatchDetail)
 export class DispatchDetailsResolver {
@@ -35,7 +36,7 @@ export class DispatchDetailsResolver {
     )
   }
 
-  @Mutation(() => DispatchDetail)
+  @Mutation(() => UpdateResultDto)
   removeDispatchDetail(@Args('id', {type: () => Int}) id: number) {
     return this.dispatchDetailsService.delete(id)
   }

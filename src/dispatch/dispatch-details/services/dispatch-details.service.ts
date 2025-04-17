@@ -4,6 +4,7 @@ import {Repository, UpdateResult} from 'typeorm'
 import {DispatchDetail} from '../entities/dispatch-detail.entity'
 import {CreateDispatchDetailInput} from '../dto/create-dispatch-detail.input'
 import {UpdateDispatchDetailInput} from '../dto/update-dispatch-detail.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class DispatchDetailsService {
@@ -30,7 +31,7 @@ export class DispatchDetailsService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.dispatchDetailsRepository.softDelete({
         id_dispatch_detail: id,
@@ -63,7 +64,7 @@ export class DispatchDetailsService {
     }
   }
 
-  async update(id: number, dispatchDetails: UpdateDispatchDetailInput): Promise<UpdateResult> {
+  async update(id: number, dispatchDetails: UpdateDispatchDetailInput): Promise<UpdateResultDto> {
     try {
       const newDispatchDetail: DispatchDetail = await this.dispatchDetailsRepository.findOneById(id)
       if (!newDispatchDetail) {

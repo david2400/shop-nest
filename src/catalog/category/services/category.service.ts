@@ -4,6 +4,7 @@ import {Repository, UpdateResult} from 'typeorm'
 import {CreateCategoryInput} from '../dto/create-category.input'
 import {UpdateCategoryInput} from '../dto/update-category.input'
 import {Category} from '@modules/catalog/category/entities/category.entity'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class CategoryService {
@@ -28,7 +29,7 @@ export class CategoryService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.categoryRepository.softDelete({id_category: id})
       if (result.affected === 0) {
@@ -52,7 +53,7 @@ export class CategoryService {
     }
   }
 
-  async update(id: number, category: UpdateCategoryInput): Promise<UpdateResult> {
+  async update(id: number, category: UpdateCategoryInput): Promise<UpdateResultDto> {
     try {
       const newCategory: Category = await this.categoryRepository.findOneById(id)
       if (!newCategory) {

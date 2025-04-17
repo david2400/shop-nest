@@ -4,6 +4,7 @@ import {Repository, UpdateResult} from 'typeorm'
 import {Order} from '../entities/order.entity'
 import {CreateOrderInput} from '../dto/create-order.input'
 import {UpdateOrderInput} from '../dto/update-order.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class OrderService {
@@ -23,7 +24,7 @@ export class OrderService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       // const result = await this.orderRepository.query('CALL restore_inventory_product(?)', [id])
       const result: UpdateResult = await this.orderRepository.softDelete({id_order: id})
@@ -37,7 +38,7 @@ export class OrderService {
     }
   }
 
-  async update(id: number, order: UpdateOrderInput): Promise<UpdateResult> {
+  async update(id: number, order: UpdateOrderInput): Promise<UpdateResultDto> {
     try {
       const newOrder: Order = this.orderRepository.create(order)
       const result: UpdateResult = await this.orderRepository.update({id_order: id}, newOrder)

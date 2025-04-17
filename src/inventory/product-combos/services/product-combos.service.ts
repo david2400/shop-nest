@@ -5,6 +5,7 @@ import {ProductCombo} from '../entities/product-combo.entity'
 // import {CreateProductComboInput} from '../dto/create-product-combo.input'
 import {UpdateProductComboInput} from '../dto/update-product-combo.input'
 import {ProductService} from '../../product/services/product.service'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class ProductCombosService {
@@ -36,7 +37,7 @@ export class ProductCombosService {
   //   }
   // }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.productComboRepository.softDelete({
         id_product_combo: id,
@@ -62,7 +63,7 @@ export class ProductCombosService {
     }
   }
 
-  async update(id: number, productCombo: UpdateProductComboInput): Promise<UpdateResult> {
+  async update(id: number, productCombo: UpdateProductComboInput): Promise<UpdateResultDto> {
     try {
       const newProductCombo: ProductCombo = await this.productComboRepository.findOneById(id)
       if (!newProductCombo) {

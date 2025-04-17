@@ -3,13 +3,15 @@ import {BrandService} from '../services/brand.service'
 import {CreateBrandInput} from '../dto/create-brand.input'
 import {UpdateBrandInput} from '../dto/update-brand.input'
 import {Brand} from '../entities/brand.entity'
+import {BrandInput} from '../dto/brand.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => Brand)
 export class BrandResolver {
   constructor(private readonly brandService: BrandService) {}
 
   @Mutation(() => Brand)
-  createBrand(@Args('brand') createBrandInput: CreateBrandInput) {
+  createBrand(@Args('brand') createBrandInput: CreateBrandInput): Promise<BrandInput> {
     return this.brandService.createBrand(createBrandInput)
   }
 
@@ -28,8 +30,14 @@ export class BrandResolver {
     return this.brandService.update(updateBrandInput.id_brand, updateBrandInput)
   }
 
-  @Mutation(() => Brand)
+  @Mutation(() => UpdateResultDto)
   removeBrand(@Args('id', {type: () => Int}) id: number) {
+    console.log(id)
     return this.brandService.delete(id)
+  }
+
+  @Mutation(() => Brand)
+  async restoreBrand(@Args('id', {type: () => Int}) id: number): Promise<BrandInput> {
+    return this.brandService.restore(id)
   }
 }

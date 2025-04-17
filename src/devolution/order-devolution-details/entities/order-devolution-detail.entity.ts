@@ -12,6 +12,19 @@ export class OrderDevolutionDetail extends BaseEntity {
   id_order_devolution_detail: number
 
   @Column({
+    type: 'int',
+    nullable: false,
+  })
+  @Field(() => Int)
+  quantity: number
+
+  @Column({
+    type: 'varchar',
+  })
+  @Field(() => String)
+  observation: string
+
+  @Column({
     type: 'bigint',
     nullable: false,
   })

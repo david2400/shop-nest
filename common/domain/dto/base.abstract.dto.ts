@@ -1,20 +1,20 @@
-import {Field, InputType} from '@nestjs/graphql'
+import {HideField, InputType} from '@nestjs/graphql'
 import {IsOptional, IsDate} from 'class-validator'
 
 @InputType({isAbstract: true})
 export class BaseDto {
   @IsOptional()
   @IsDate()
-  @Field(() => Date, {description: 'Fecha de creacion'})
+  @HideField()
   readonly created_at: Date
 
   @IsOptional()
   @IsDate()
-  @Field(() => Date, {description: 'Fecha de actualización'})
+  @HideField()
   readonly updated_at: Date
 
   @IsOptional()
   @IsDate()
-  @Field(() => Date, {description: 'Fecha de eliminación'})
+  @HideField()
   readonly deleted_at: Date
 }

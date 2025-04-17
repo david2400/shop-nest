@@ -10,6 +10,7 @@ import {Repository, UpdateResult} from 'typeorm'
 import {Supplier} from '../entities/supplier.entity'
 import {CreateSupplierInput} from '../dto/create-supplier.input'
 import {UpdateSupplierInput} from '../dto/update-supplier.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class SupplierService {
@@ -34,7 +35,7 @@ export class SupplierService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.supplierRepository.softDelete({id_supplier: id})
       if (result.affected === 0) {
@@ -58,7 +59,7 @@ export class SupplierService {
     }
   }
 
-  async update(id: number, supplier: UpdateSupplierInput): Promise<UpdateResult> {
+  async update(id: number, supplier: UpdateSupplierInput): Promise<UpdateResultDto> {
     try {
       const newSupplier: Supplier = await this.supplierRepository.findOneById(id)
       if (!newSupplier) {

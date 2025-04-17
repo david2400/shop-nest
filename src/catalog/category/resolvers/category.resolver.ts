@@ -3,6 +3,7 @@ import {CategoryService} from '../services/category.service'
 import {Category} from '../entities/category.entity'
 import {CreateCategoryInput} from '../dto/create-category.input'
 import {UpdateCategoryInput} from '../dto/update-category.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => Category)
 export class CategoryResolver {
@@ -28,7 +29,7 @@ export class CategoryResolver {
     return this.categoryService.update(updateCategoryInput.id_category, updateCategoryInput)
   }
 
-  @Mutation(() => Category)
+  @Mutation(() => UpdateResultDto)
   removeCategory(@Args('id', {type: () => Int}) id: number) {
     return this.categoryService.delete(id)
   }

@@ -4,6 +4,7 @@ import {Repository, UpdateResult} from 'typeorm'
 import {PaymentType} from '../entities/payment-type.entity'
 import {CreatePaymentTypeInput} from '../dto/create-payment-type.input'
 import {UpdatePaymentTypeInput} from '../dto/update-payment-type.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class PaymentTypeService {
@@ -29,7 +30,7 @@ export class PaymentTypeService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.paymentTypeRepository.softDelete({
         id_payment_type: id,
@@ -62,7 +63,7 @@ export class PaymentTypeService {
     }
   }
 
-  async update(id: number, paymentType: UpdatePaymentTypeInput): Promise<UpdateResult> {
+  async update(id: number, paymentType: UpdatePaymentTypeInput): Promise<UpdateResultDto> {
     try {
       const newPaymentType: PaymentType = await this.paymentTypeRepository.findOneById(id)
       if (!newPaymentType) {

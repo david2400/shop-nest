@@ -74,5 +74,10 @@ export class CreateProductInput extends BaseDto {
   @IsNumber()
   @IsNotEmpty()
   @Field(() => Int, {description: 'Nombre de la marca'})
+  subcategory_id: number
+
+  @IsNumber()
+  @IsNotEmpty()
+  @Field(() => Int, {description: 'Nombre de la marca'})
   supplier_id: number
 }

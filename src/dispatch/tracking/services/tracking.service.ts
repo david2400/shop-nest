@@ -4,6 +4,7 @@ import {Repository, UpdateResult} from 'typeorm'
 import {Tracking} from '@modules/dispatch/tracking/entities/tracking.entity'
 import {CreateTrackingInput} from '@modules/dispatch/tracking/dto/create-tracking.input'
 import {UpdateTrackingInput} from '@modules/dispatch/tracking/dto/update-tracking.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class TrackingService {
@@ -29,7 +30,7 @@ export class TrackingService {
     }
   }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     try {
       const result: UpdateResult = await this.trackingRepository.softDelete({id_trancking: id})
 
@@ -60,7 +61,7 @@ export class TrackingService {
     }
   }
 
-  async update(id: number, tracking: UpdateTrackingInput): Promise<UpdateResult> {
+  async update(id: number, tracking: UpdateTrackingInput): Promise<UpdateResultDto> {
     try {
       const newTracking: Tracking = await this.trackingRepository.findOneById(id)
       if (!newTracking) {

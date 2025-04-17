@@ -1,9 +1,10 @@
 import {HttpException, HttpStatus, Injectable} from '@nestjs/common'
 import {InjectRepository} from '@nestjs/typeorm'
-import {Repository, UpdateResult} from 'typeorm'
+import {Repository} from 'typeorm'
 // import {CreateCustomizationInput} from './dto/create-customization.input'
 // import {UpdateCustomizationInput} from './dto/update-customization.input'
 import {Customization} from '../entities/customization.entity'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Injectable()
 export class CustomizationService {
@@ -29,7 +30,7 @@ export class CustomizationService {
   //   return results
   // }
 
-  async delete(id: number): Promise<UpdateResult> {
+  async delete(id: number): Promise<UpdateResultDto> {
     const result = await this.customizationRepository.softDelete({id_customization: id})
 
     if (result.affected === 0) {

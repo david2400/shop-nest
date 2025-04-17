@@ -9,9 +9,6 @@ import {SalesModule} from '@modules/sales/sales.module'
 // import {NotificationModule} from './notification/notification.module'
 import {DispatchModule} from './dispatch/dispatch.module'
 import {DevolutionModule} from './devolution/devolution.module'
-import { TypeProductModule } from './product_details/type_product/type_product.module';
-import { ProductFeatureModule } from './product_details/product_feature/product_feature.module';
-import { ProductDetailsModule } from './product_details/product_details.module';
 
 @Module({
   providers: [FiltersModule],
@@ -23,9 +20,6 @@ import { ProductDetailsModule } from './product_details/product_details.module';
     SalesModule,
     DispatchModule,
     DevolutionModule,
-    TypeProductModule,
-    ProductFeatureModule,
-    ProductDetailsModule,
     // NotificationModule,
   ],
 })

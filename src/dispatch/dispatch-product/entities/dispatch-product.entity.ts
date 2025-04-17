@@ -15,10 +15,58 @@ export class DispatchProduct extends BaseEntity {
   @Column({
     type: 'varchar',
     nullable: false,
-    unique: true,
   })
   @Field(() => String)
   guide_number: string
+
+  @Column({
+    type: 'varchar',
+    nullable: false,
+  })
+  @Field(() => String)
+  address: string
+
+  @Column({
+    type: 'date',
+    nullable: false,
+  })
+  @Field(() => Date)
+  estimated_delivery_date: Date
+
+  @Column({
+    type: 'date',
+    nullable: false,
+  })
+  @Field(() => Date)
+  real_delivery_date: Date
+
+  @Column({
+    type: 'varchar',
+    nullable: false,
+  })
+  @Field(() => String)
+  deparment_origin: string
+
+  @Column({
+    type: 'varchar',
+    nullable: false,
+  })
+  @Field(() => String)
+  city_origin: string
+
+  @Column({
+    type: 'varchar',
+    nullable: false,
+  })
+  @Field(() => String)
+  deparment_destination: string
+
+  @Column({
+    type: 'varchar',
+    nullable: false,
+  })
+  @Field(() => String)
+  city_destination: string
 
   @Column({
     type: 'bigint',

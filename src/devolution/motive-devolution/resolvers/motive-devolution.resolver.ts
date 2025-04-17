@@ -3,6 +3,7 @@ import {MotiveDevolutionService} from '../services/motive-devolution.service'
 import {MotiveDevolution} from '../entities/motive-devolution.entity'
 import {CreateMotiveDevolutionInput} from '../dto/create-motive-devolution.input'
 import {UpdateMotiveDevolutionInput} from '../dto/update-motive-devolution.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
 @Resolver(() => MotiveDevolution)
 export class MotiveDevolutionResolver {
@@ -35,7 +36,7 @@ export class MotiveDevolutionResolver {
     )
   }
 
-  @Mutation(() => MotiveDevolution)
+  @Mutation(() => UpdateResultDto)
   removeMotiveDevolution(@Args('id', {type: () => Int}) id: number) {
     return this.motiveDevolutionService.delete(id)
   }
