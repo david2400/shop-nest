@@ -11,27 +11,34 @@ import {Subcategory} from '../entities/subcategory.entity'
 import {CreateSubcategoryInput} from '../dto/create-subcategory.input'
 import {UpdateSubcategoryInput} from '../dto/update-subcategory.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {Mapper} from '@/common/mapper'
+import {SubcategoryInput} from '../dto/subcategory.input'
+import {GenericService} from '@/common/services'
 // import {CategoryService} from '@modules/catalog/category/services/category.service'
 
 @Injectable()
-export class SubcategoryService {
+export class SubcategoryService extends GenericService<Subcategory, SubcategoryInput> {
   constructor(
     @InjectRepository(Subcategory)
     private readonly subcategoryRepository: Repository<Subcategory>
     // private readonly categoryService: CategoryService
-  ) {}
+  ) {
+    super(Subcategory, SubcategoryInput)
+  }
 
-  async createSubcategory(subcategory: CreateSubcategoryInput): Promise<Subcategory> {
+  protected getRepository(): Repository<Subcategory> {
+    return this.subcategoryRepository
+  }
+
+  async createSubcategory(subcategory: CreateSubcategoryInput): Promise<SubcategoryInput> {
     try {
-      // const result = await this.findOneByName(subcategory)
-      // if (result.length != 0) {
-      //   throw new BadRequestException('Subcategory already registered')
-      // }
-      const newSubcategory: Subcategory = this.subcategoryRepository.create(subcategory)
+      const newSubcategory: Subcategory = this.getRepository().create(subcategory)
 
-      const results: Subcategory = await this.subcategoryRepository.save(newSubcategory)
+      const results: Subcategory = await this.getRepository().save(newSubcategory)
 
-      return results
+      const subcategoryDto = Mapper.create().entityToDto(results, SubcategoryInput)
+
+      return subcategoryDto
     } catch (error) {
       return error
     }
@@ -39,7 +46,7 @@ export class SubcategoryService {
 
   async delete(id: number): Promise<UpdateResultDto> {
     try {
-      const result: UpdateResult = await this.subcategoryRepository.softDelete({id_subcategory: id})
+      const result: UpdateResult = await this.getRepository().softDelete({id_subcategory: id})
 
       if (result.affected === 0) {
         throw new BadRequestException('subcategory does not exist or could not be deleted')
@@ -50,21 +57,21 @@ export class SubcategoryService {
     }
   }
 
-  async restore(id: number) {
-    try {
-      const result: Subcategory = await this.subcategoryRepository.recover({id_subcategory: id})
-      if (result.delete_at === undefined) {
-        throw new NotFoundException('subcategory does not exist or could not be restored')
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async restore(id: number): Promise<Subcategory> {
+  //   try {
+  //     const result: Subcategory = await this.getRepository().recover({id_subcategory: id})
+  //     if (result.delete_at === undefined) {
+  //       throw new NotFoundException('subcategory does not exist or could not be restored')
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   async update(id: number, subcategory: UpdateSubcategoryInput): Promise<UpdateResultDto> {
     try {
-      const newSubcategory: Subcategory = await this.subcategoryRepository.findOneById(id)
+      const newSubcategory: Subcategory = await this.getRepository().findOneById(id)
       if (!newSubcategory) {
         throw new HttpException(
           {message: 'The subcategory does not exist or could not be modify!'},
@@ -72,13 +79,13 @@ export class SubcategoryService {
         )
       }
 
-      this.subcategoryRepository.merge(newSubcategory, subcategory)
+      this.getRepository().merge(newSubcategory, subcategory)
 
-      const result: UpdateResult = await this.subcategoryRepository.update(id, newSubcategory)
+      const result: UpdateResult = await this.getRepository().update(id, newSubcategory)
 
-      // if (result.affected === 0) {
-      //   throw new NotFoundException('subcategory does not exist or could not be modify')
-      // }
+      if (result.affected === 0) {
+        throw new NotFoundException('subcategory does not exist or could not be modify')
+      }
 
       return result
     } catch (error) {
@@ -86,34 +93,49 @@ export class SubcategoryService {
     }
   }
 
-  async findOneByName(subcategory: any): Promise<Subcategory[]> {
+  async findOneByName(subcategory: any): Promise<SubcategoryInput[]> {
     try {
-      const result: Subcategory[] = await this.subcategoryRepository.find({
+      const result: Subcategory[] = await this.getRepository().find({
         where: {name: subcategory.name},
       })
-      return result
+
+      const subcategoryDto: SubcategoryInput[] = Mapper.create().convertToListDto(
+        result,
+        SubcategoryInput
+      )
+
+      return subcategoryDto
     } catch (error) {
       return error
     }
   }
 
-  async findOne(id: number) {
-    try {
-      const result = await this.subcategoryRepository.findOne({
-        where: {id_subcategory: id},
-      })
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async findOne(id: number): Promise<SubcategoryInput> {
+  //   try {
+  //     const result: Subcategory = await this.getRepository().findOne({
+  //       where: {id_subcategory: id},
+  //     })
 
-  async findAll() {
-    try {
-      const result = await this.subcategoryRepository.find({})
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     const subcategoryDto: SubcategoryInput = Mapper.create().entityToDto(result, SubcategoryInput)
+
+  //     return subcategoryDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
+
+  // async findAll(): Promise<SubcategoryInput[]> {
+  //   try {
+  //     const result: Subcategory[] = await this.getRepository().find({})
+
+  //     const subcategoryDto: SubcategoryInput[] = Mapper.create().convertToListDto(
+  //       result,
+  //       SubcategoryInput
+  //     )
+
+  //     return subcategoryDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 }

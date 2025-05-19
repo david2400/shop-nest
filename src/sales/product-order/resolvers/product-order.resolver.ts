@@ -4,38 +4,41 @@ import {ProductOrder} from '../entities/product-order.entity'
 // import {CreateProductOrderInput} from '../dto/create-product-order.input'
 import {UpdateProductOrderInput} from '../dto/update-product-order.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {ProductOrderInput} from '../dto/product-order.input'
 
 @Resolver(() => ProductOrder)
 export class ProductOrderResolver {
   constructor(private readonly productOrderService: ProductOrderService) {}
 
-  // @Mutation(() => ProductOrder)
+  // @Mutation(() => ProductOrderInput)
   // createProductOrder(
   //   @Args('createProductOrderInput') createProductOrderInput: CreateProductOrderInput
   // ) {
-  //   return this.productOrderService.creacte(createProductOrderInput)
+  //   return await this.productOrderService.creacte(createProductOrderInput)
   // }
 
-  @Query(() => [ProductOrder])
-  findAllProductOrder() {
-    return this.productOrderService.findAll()
+  @Query(() => [ProductOrderInput])
+  async findAllProductOrder(): Promise<ProductOrderInput[]> {
+    return await this.productOrderService.findAll()
   }
 
-  @Query(() => ProductOrder)
-  findOneProductOrder(@Args('id', {type: () => Int}) id: number) {
-    return this.productOrderService.findOne(id)
+  @Query(() => ProductOrderInput)
+  async findOneProductOrder(@Args('id', {type: () => Int}) id: number): Promise<ProductOrderInput> {
+    return await this.productOrderService.findOne(id)
   }
 
-  @Mutation(() => ProductOrder)
-  updateProductOrder(@Args('productOrder') updateProductOrderInput: UpdateProductOrderInput) {
-    return this.productOrderService.update(
+  @Mutation(() => UpdateResultDto)
+  async updateProductOrder(
+    @Args('productOrder') updateProductOrderInput: UpdateProductOrderInput
+  ): Promise<UpdateResultDto> {
+    return await this.productOrderService.update(
       updateProductOrderInput.id_product_order,
       updateProductOrderInput
     )
   }
 
   @Mutation(() => UpdateResultDto)
-  removeProductOrder(@Args('id', {type: () => Int}) id: number) {
-    return this.productOrderService.delete(id)
+  async removeProductOrder(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.productOrderService.delete(id)
   }
 }

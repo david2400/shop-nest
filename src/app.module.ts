@@ -20,7 +20,6 @@ import {DevolutionModule} from './devolution/devolution.module'
     SalesModule,
     DispatchModule,
     DevolutionModule,
-    // NotificationModule,
   ],
 })
 export class AppModule {}

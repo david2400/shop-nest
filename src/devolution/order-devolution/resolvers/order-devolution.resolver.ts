@@ -4,40 +4,43 @@ import {OrderDevolution} from '../entities/order-devolution.entity'
 import {CreateOrderDevolutionInput} from '../dto/create-order-devolution.input'
 import {UpdateOrderDevolutionInput} from '../dto/update-order-devolution.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {OrderDevolutionInput} from '../dto/order-devolution.input'
 
 @Resolver(() => OrderDevolution)
 export class OrderDevolutionResolver {
   constructor(private readonly devolutionService: OrderDevolutionService) {}
 
-  @Mutation(() => OrderDevolution)
-  createOrderDevolution(
+  @Mutation(() => OrderDevolutionInput)
+  async createOrderDevolution(
     @Args('devolution') createOrderDevolutionInput: CreateOrderDevolutionInput
-  ) {
-    return this.devolutionService.createOrderDevolution(createOrderDevolutionInput)
+  ): Promise<OrderDevolutionInput> {
+    return await this.devolutionService.createOrderDevolution(createOrderDevolutionInput)
   }
 
-  @Query(() => [OrderDevolution])
-  findAllOrderDevolution() {
-    return this.devolutionService.findAll()
+  @Query(() => [OrderDevolutionInput])
+  async findAllOrderDevolution(): Promise<OrderDevolutionInput[]> {
+    return await this.devolutionService.findAll()
   }
 
-  @Query(() => OrderDevolution)
-  findOneOrderDevolution(@Args('id', {type: () => Int}) id: number) {
-    return this.devolutionService.findOne(id)
+  @Query(() => OrderDevolutionInput)
+  async findOneOrderDevolution(
+    @Args('id', {type: () => Int}) id: number
+  ): Promise<OrderDevolutionInput> {
+    return await this.devolutionService.findOne(id)
   }
 
-  @Mutation(() => OrderDevolution)
-  updateOrderDevolution(
+  @Mutation(() => UpdateResultDto)
+  async updateOrderDevolution(
     @Args('devolution') updateOrderDevolutionInput: UpdateOrderDevolutionInput
-  ) {
-    return this.devolutionService.update(
+  ): Promise<UpdateResultDto> {
+    return await this.devolutionService.update(
       updateOrderDevolutionInput.id_order_devolution,
       updateOrderDevolutionInput
     )
   }
 
   @Mutation(() => UpdateResultDto)
-  removeOrderDevolution(@Args('id', {type: () => Int}) id: number) {
-    return this.devolutionService.delete(id)
+  async removeOrderDevolution(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.devolutionService.delete(id)
   }
 }

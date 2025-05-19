@@ -1,25 +1,37 @@
-import {HttpException, HttpStatus, Injectable} from '@nestjs/common'
+import {HttpException, HttpStatus, Injectable, NotFoundException} from '@nestjs/common'
 import {Repository, UpdateResult} from 'typeorm'
 import {InjectRepository} from '@nestjs/typeorm'
 import {CreateOrderDevolutionDetailInput} from '../dto/create-order-devolution-detail.input'
 import {UpdateOrderDevolutionDetailInput} from '../dto/update-order-devolution-detail.input'
 import {OrderDevolutionDetail} from '../entities/order-devolution-detail.entity'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {OrderDevolutionDetailInput} from '../dto/order-devolution-detail.input'
+import {Mapper} from '@/common/mapper'
+import {GenericService} from '@/common/services'
 
 @Injectable()
-export class OrderDevolutionDetailsService {
+export class OrderDevolutionDetailsService extends GenericService<
+  OrderDevolutionDetail,
+  OrderDevolutionDetailInput
+> {
   constructor(
     @InjectRepository(OrderDevolutionDetail)
     private readonly devolutionRepository: Repository<OrderDevolutionDetail>
-  ) {}
+  ) {
+    super(OrderDevolutionDetail, OrderDevolutionDetailInput)
+  }
+
+  protected getRepository(): Repository<OrderDevolutionDetail> {
+    return this.devolutionRepository
+  }
 
   // async createOrderDevolution(devolution: CreateOrderDevolutionInput): Promise<InsertResult> {
   //   try {
   //     console.log(devolution)
-  //     const newOrderDevolution: OrderDevolutionDetail = this.devolutionRepository.create(devolution)
+  //     const newOrderDevolution: OrderDevolutionDetail = this.getRepository().create(devolution)
 
   //     console.log(newOrderDevolution)
-  //     const result: InsertResult = await this.devolutionRepository.upsert(newOrderDevolution, {
+  //     const result: InsertResult = await this.getRepository().upsert(newOrderDevolution, {
   //       conflictPaths: {
   //         name: true,
   //       },
@@ -37,19 +49,23 @@ export class OrderDevolutionDetailsService {
 
   async createOrderDevolution(
     devolution: CreateOrderDevolutionDetailInput
-  ): Promise<OrderDevolutionDetail> {
+  ): Promise<OrderDevolutionDetailInput> {
     try {
       // const result = await this.findOneByName(devolution)
 
       // if (result.length != 0) {
       //   throw new BadRequestException('OrderDevolutionDetail already registered')
       // }
-      const newOrderDevolution: OrderDevolutionDetail = this.devolutionRepository.create(devolution)
+      const newOrderDevolution: OrderDevolutionDetail = this.getRepository().create(devolution)
 
-      const results: OrderDevolutionDetail =
-        await this.devolutionRepository.save(newOrderDevolution)
+      const result: OrderDevolutionDetail = await this.getRepository().save(newOrderDevolution)
 
-      return results
+      const orderDevolutionDto: OrderDevolutionDetailInput = Mapper.create().entityToDto(
+        result,
+        OrderDevolutionDetailInput
+      )
+
+      return orderDevolutionDto
     } catch (error) {
       return error
     }
@@ -57,7 +73,7 @@ export class OrderDevolutionDetailsService {
 
   async delete(id: number): Promise<UpdateResultDto> {
     try {
-      const result: UpdateResult = await this.devolutionRepository.softDelete({
+      const result: UpdateResult = await this.getRepository().softDelete({
         id_order_devolution_detail: id,
       })
 
@@ -73,25 +89,30 @@ export class OrderDevolutionDetailsService {
     }
   }
 
-  async restore(id: number): Promise<OrderDevolutionDetail> {
-    try {
-      const result = await this.devolutionRepository.recover({id_order_devolution_detail: id})
-      if (result.delete_at === undefined) {
-        throw new HttpException(
-          {message: 'OrderDevolutionDetail does not exist or could not be restored!'},
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async restore(id: number): Promise<OrderDevolutionDetailInput> {
+  //   try {
+  //     const result = await this.getRepository().recover({id_order_devolution_detail: id})
+  //     if (result.delete_at === undefined) {
+  //       throw new HttpException(
+  //         {message: 'OrderDevolutionDetail does not exist or could not be restored!'},
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+
+  //     const orderDevolutionDto: OrderDevolutionDetailInput = Mapper.create().entityToDto(
+  //       result,
+  //       OrderDevolutionDetailInput
+  //     )
+
+  //     return orderDevolutionDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   async update(id: number, devolution: UpdateOrderDevolutionDetailInput): Promise<UpdateResultDto> {
     try {
-      const newOrderDevolution: OrderDevolutionDetail =
-        await this.devolutionRepository.findOneById(id)
+      const newOrderDevolution: OrderDevolutionDetail = await this.getRepository().findOneById(id)
       if (!newOrderDevolution) {
         throw new HttpException(
           {message: 'The devolution does not exist or could not be modify!'},
@@ -99,27 +120,38 @@ export class OrderDevolutionDetailsService {
         )
       }
 
-      this.devolutionRepository.merge(newOrderDevolution, devolution)
+      this.getRepository().merge(newOrderDevolution, devolution)
 
-      const result: UpdateResult = await this.devolutionRepository.update(id, newOrderDevolution)
-      // if (result.affected === 0) {
-      //   throw new NotFoundException('devolution does not exist or could not be modify')
-      // }
+      const result: UpdateResult = await this.getRepository().update(id, newOrderDevolution)
+      if (result.affected === 0) {
+        throw new NotFoundException('devolution does not exist or could not be modify')
+      }
       return result
     } catch (error) {
       return error
     }
   }
 
-  async findOne(id: number): Promise<OrderDevolutionDetail> {
-    const result = await this.devolutionRepository.findOne({
-      where: {id_order_devolution_detail: id},
-    })
-    return result
-  }
+  // async findOne(id: number): Promise<OrderDevolutionDetailInput> {
+  //   const result = await this.getRepository().findOne({
+  //     where: {id_order_devolution_detail: id},
+  //   })
+  //   const orderDevolutionDto: OrderDevolutionDetailInput = Mapper.create().entityToDto(
+  //     result,
+  //     OrderDevolutionDetailInput
+  //   )
 
-  async findAll(): Promise<OrderDevolutionDetail[]> {
-    const result = await this.devolutionRepository.find({})
-    return result
-  }
+  //   return orderDevolutionDto
+  // }
+
+  // async findAll(): Promise<OrderDevolutionDetailInput[]> {
+  //   const result = await this.getRepository().find({})
+
+  //   const orderDevolutionDto: OrderDevolutionDetailInput[] = Mapper.create().convertToListDto(
+  //     result,
+  //     OrderDevolutionDetailInput
+  //   )
+
+  //   return orderDevolutionDto
+  // }
 }

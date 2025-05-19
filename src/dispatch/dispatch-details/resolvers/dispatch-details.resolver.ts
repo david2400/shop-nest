@@ -4,40 +4,43 @@ import {DispatchDetail} from '../entities/dispatch-detail.entity'
 import {CreateDispatchDetailInput} from '../dto/create-dispatch-detail.input'
 import {UpdateDispatchDetailInput} from '../dto/update-dispatch-detail.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {DispatchDetailInput} from '../dto/dispatch-detail.input'
 
 @Resolver(() => DispatchDetail)
 export class DispatchDetailsResolver {
   constructor(private readonly dispatchDetailsService: DispatchDetailsService) {}
 
-  @Mutation(() => DispatchDetail)
-  createDispatchDetail(
+  @Mutation(() => DispatchDetailInput)
+  async createDispatchDetail(
     @Args('dispatchsDetail') createDispatchDetailInput: CreateDispatchDetailInput
-  ) {
-    return this.dispatchDetailsService.createDispatchDetail(createDispatchDetailInput)
+  ): Promise<DispatchDetailInput> {
+    return await this.dispatchDetailsService.createDispatchDetail(createDispatchDetailInput)
   }
 
-  @Query(() => [DispatchDetail])
-  findAllDispatchDetail() {
-    return this.dispatchDetailsService.findAll()
+  @Query(() => [DispatchDetailInput])
+  async findAllDispatchDetail(): Promise<DispatchDetailInput[]> {
+    return await this.dispatchDetailsService.findAll()
   }
 
-  @Query(() => DispatchDetail)
-  findOneDispatchDetail(@Args('id', {type: () => Int}) id: number) {
-    return this.dispatchDetailsService.findOne(id)
+  @Query(() => DispatchDetailInput)
+  async findOneDispatchDetail(
+    @Args('id', {type: () => Int}) id: number
+  ): Promise<DispatchDetailInput> {
+    return await this.dispatchDetailsService.findOne(id)
   }
 
-  @Mutation(() => DispatchDetail)
-  updateDispatchDetail(
+  @Mutation(() => UpdateResultDto)
+  async updateDispatchDetail(
     @Args('dispatchsDetail') updateDispatchDetailInput: UpdateDispatchDetailInput
-  ) {
-    return this.dispatchDetailsService.update(
+  ): Promise<UpdateResultDto> {
+    return await this.dispatchDetailsService.update(
       updateDispatchDetailInput.id_dispatch_detail,
       updateDispatchDetailInput
     )
   }
 
   @Mutation(() => UpdateResultDto)
-  removeDispatchDetail(@Args('id', {type: () => Int}) id: number) {
-    return this.dispatchDetailsService.delete(id)
+  async removeDispatchDetail(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.dispatchDetailsService.delete(id)
   }
 }

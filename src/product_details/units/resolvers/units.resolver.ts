@@ -1,34 +1,37 @@
-import {Resolver, Query, Mutation, Args} from '@nestjs/graphql'
+import {Resolver, Query, Mutation, Args, Int} from '@nestjs/graphql'
 import {UnitsService} from '../services/units.service'
 import {CreateUnitInput} from '../dto/create-unit.input'
 import {UpdateUnitInput} from '../dto/update-unit.input'
+import {Unit} from '../entities/unit.entity'
+import {UnitInput} from '../dto/unit.input'
+import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 
-@Resolver('Unit')
+@Resolver(() => Unit)
 export class UnitsResolver {
   constructor(private readonly unitsService: UnitsService) {}
 
-  @Mutation('createUnit')
-  create(@Args('createUnitInput') createUnitInput: CreateUnitInput) {
-    return this.unitsService.create(createUnitInput)
+  @Mutation(() => UnitInput)
+  async create(@Args('unit') createUnitInput: CreateUnitInput): Promise<UnitInput> {
+    return await this.unitsService.create(createUnitInput)
   }
 
-  @Query('units')
-  findAll() {
-    return this.unitsService.findAll()
+  @Query(() => [UnitInput])
+  async findAll(): Promise<UnitInput[]> {
+    return await this.unitsService.findAll()
   }
 
-  @Query('unit')
-  findOne(@Args('id') id: number) {
-    return this.unitsService.findOne(id)
+  @Query(() => UnitInput)
+  async findOne(@Args('id', {type: () => Int}) id: number): Promise<UnitInput> {
+    return await this.unitsService.findOne(id)
   }
 
-  @Mutation('updateUnit')
-  update(@Args('updateUnitInput') updateUnitInput: UpdateUnitInput) {
-    return this.unitsService.update(updateUnitInput.id, updateUnitInput)
+  @Mutation(() => UpdateResultDto)
+  async update(@Args('unit') updateUnitInput: UpdateUnitInput): Promise<UpdateResultDto> {
+    return await this.unitsService.update(updateUnitInput.id_unit, updateUnitInput)
   }
 
-  @Mutation('removeUnit')
-  remove(@Args('id') id: number) {
-    return this.unitsService.remove(id)
+  @Mutation(() => UpdateResultDto)
+  async remove(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.unitsService.delete(id)
   }
 }

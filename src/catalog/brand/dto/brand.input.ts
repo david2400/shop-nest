@@ -1,13 +1,12 @@
-import {Field, ID, InputType} from '@nestjs/graphql'
-import {IsArray, IsNumber, IsOptional, IsString, ValidateNested} from 'class-validator'
-import {UpdateProductInput} from '@/src/inventory/product/dto/update-product.input'
+import {Field, ID, ObjectType} from '@nestjs/graphql'
+import {IsNumber, IsOptional, IsString} from 'class-validator'
 import {BaseDto} from '@/common/domain/dto/base.abstract.dto'
 
-@InputType()
+@ObjectType()
 export class BrandInput extends BaseDto {
   @IsNumber()
   @IsOptional()
-  @Field(() => ID, {nullable: true})
+  @Field(() => ID)
   readonly id_brand: number
 
   @IsString()
@@ -15,8 +14,8 @@ export class BrandInput extends BaseDto {
   @Field(() => String, {nullable: true, description: 'Nombre de la marca'})
   name: string
 
-  @ValidateNested()
-  @IsArray()
-  @IsOptional()
-  products: UpdateProductInput[]
+  // @ValidateNested()
+  // @IsArray()
+  // @IsOptional()
+  // products: UpdateProductInput[]
 }

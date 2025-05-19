@@ -7,13 +7,22 @@ import {ProductOrder} from '../entities/product-order.entity'
 // import {CreateProductOrderInput} from '../dto/create-product-order.input'
 import {UpdateProductOrderInput} from '../dto/update-product-order.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {ProductOrderInput} from '../dto/product-order.input'
+// import {Mapper} from '@/common/mapper'
+import {GenericService} from '@/common/services'
 
 @Injectable()
-export class ProductOrderService {
+export class ProductOrderService extends GenericService<ProductOrder, ProductOrderInput> {
   constructor(
     @InjectRepository(ProductOrder)
     private readonly productOrderRepository: Repository<ProductOrder>
-  ) {}
+  ) {
+    super(ProductOrder, ProductOrderInput) // ✅ MUST call super()
+  }
+
+  protected getRepository(): Repository<ProductOrder> {
+    return this.productOrderRepository
+  }
 
   // async createProduct(product: CreateProductComboDto): Promise<any> {
   //   try {
@@ -21,9 +30,9 @@ export class ProductOrderService {
   //     if (result.length != 0) {
   //       throw new BadRequestException('Product already registered')
   //     }
-  //     const newProductCombo = this.productOrderRepository.create(product)
+  //     const newProductCombo = this.getRepository().create(product)
 
-  //     const results = await this.productOrderRepository.save(newProduct)
+  //     const results = await this.getRepository().save(newProduct)
 
   //     return results
   //   } catch (error) {
@@ -33,7 +42,7 @@ export class ProductOrderService {
 
   async delete(id: number): Promise<UpdateResultDto> {
     try {
-      const result: UpdateResult = await this.productOrderRepository.softDelete({
+      const result: UpdateResult = await this.getRepository().softDelete({
         id_product_order: id,
       })
       if (result.affected === 0) {
@@ -45,30 +54,36 @@ export class ProductOrderService {
     }
   }
 
-  async restore(id: number) {
-    try {
-      const result = await this.productOrderRepository.recover({id_product_order: id})
-      if (result.delete_at === undefined) {
-        throw new NotFoundException('subcategory does not exist or could not be restored')
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async restore(id: number): Promise<ProductOrderInput> {
+  //   try {
+  //     const result = await this.getRepository().recover({id_product_order: id})
+  //     if (result.delete_at === undefined) {
+  //       throw new NotFoundException('subcategory does not exist or could not be restored')
+  //     }
+
+  //     const productOrderDto: ProductOrderInput = Mapper.create().entityToDto(
+  //       result,
+  //       ProductOrderInput
+  //     )
+
+  //     return productOrderDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   async update(id: number, productOrder: UpdateProductOrderInput): Promise<UpdateResultDto> {
     try {
-      const newProductOrder: ProductOrder = await this.productOrderRepository.findOneById(id)
+      const newProductOrder: ProductOrder = await this.getRepository().findOneById(id)
       if (!newProductOrder) {
         throw new HttpException(
           {message: 'The products of order does not exist or could not be modify!'},
           HttpStatus.NOT_FOUND
         )
       }
-      this.productOrderRepository.merge(newProductOrder, productOrder)
+      this.getRepository().merge(newProductOrder, productOrder)
 
-      const result: UpdateResult = await this.productOrderRepository.update(id, newProductOrder)
+      const result: UpdateResult = await this.getRepository().update(id, newProductOrder)
       if (result.affected === 0) {
         throw new NotFoundException('subcategory does not exist or could not be modify')
       }
@@ -80,7 +95,7 @@ export class ProductOrderService {
 
   // async findOneByName(product: any): Promise<any[]> {
   //   try {
-  //     const result = await this.productOrderRepository.find({
+  //     const result = await this.getRepository().find({
   //       where: {name: product.name},
   //     })
   //     return result
@@ -89,23 +104,35 @@ export class ProductOrderService {
   //   }
   // }
 
-  async findOne(id: number) {
-    try {
-      const result = await this.productOrderRepository.findOne({
-        where: {id_product_order: id},
-      })
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async findOne(id: number): Promise<ProductOrderInput> {
+  //   try {
+  //     const result = await this.getRepository().findOne({
+  //       where: {id_product_order: id},
+  //     })
 
-  async findAll() {
-    try {
-      const result = await this.productOrderRepository.find({})
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     const productOrderDto: ProductOrderInput = Mapper.create().entityToDto(
+  //       result,
+  //       ProductOrderInput
+  //     )
+
+  //     return productOrderDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
+
+  // async findAll(): Promise<ProductOrderInput[]> {
+  //   try {
+  //     const result = await this.getRepository().find({})
+
+  //     const productOrderDto: ProductOrderInput[] = Mapper.create().convertToListDto(
+  //       result,
+  //       ProductOrderInput
+  //     )
+
+  //     return productOrderDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 }

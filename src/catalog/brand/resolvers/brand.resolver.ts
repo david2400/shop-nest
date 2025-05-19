@@ -10,34 +10,33 @@ import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 export class BrandResolver {
   constructor(private readonly brandService: BrandService) {}
 
-  @Mutation(() => Brand)
-  createBrand(@Args('brand') createBrandInput: CreateBrandInput): Promise<BrandInput> {
-    return this.brandService.createBrand(createBrandInput)
+  @Mutation(() => BrandInput)
+  async createBrand(@Args('brand') createBrandInput: CreateBrandInput): Promise<BrandInput> {
+    return await this.brandService.createBrand(createBrandInput)
   }
 
-  @Query(() => [Brand])
-  findAllBrands() {
-    return this.brandService.findAll()
+  @Query(() => [BrandInput])
+  async findAllBrands() {
+    return await this.brandService.findAll()
   }
 
-  @Query(() => Brand)
-  findOneBrand(@Args('id', {type: () => Int}) id: number) {
-    return this.brandService.findOne(id)
-  }
-
-  @Mutation(() => Brand)
-  updateBrand(@Args('brand') updateBrandInput: UpdateBrandInput) {
-    return this.brandService.update(updateBrandInput.id_brand, updateBrandInput)
+  @Query(() => BrandInput)
+  async findOneBrand(@Args('id', {type: () => Int}) id: number): Promise<BrandInput> {
+    return await this.brandService.findOne(id)
   }
 
   @Mutation(() => UpdateResultDto)
-  removeBrand(@Args('id', {type: () => Int}) id: number) {
-    console.log(id)
-    return this.brandService.delete(id)
+  async updateBrand(@Args('brand') updateBrandInput: UpdateBrandInput): Promise<UpdateResultDto> {
+    return await this.brandService.update(updateBrandInput.id_brand, updateBrandInput)
   }
 
-  @Mutation(() => Brand)
+  @Mutation(() => UpdateResultDto)
+  async removeBrand(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.brandService.delete(id)
+  }
+
+  @Mutation(() => BrandInput)
   async restoreBrand(@Args('id', {type: () => Int}) id: number): Promise<BrandInput> {
-    return this.brandService.restore(id)
+    return await this.brandService.restoreById(id)
   }
 }

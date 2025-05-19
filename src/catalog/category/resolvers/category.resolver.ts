@@ -4,33 +4,38 @@ import {Category} from '../entities/category.entity'
 import {CreateCategoryInput} from '../dto/create-category.input'
 import {UpdateCategoryInput} from '../dto/update-category.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {CategoryInput} from '../dto/category.input'
 
 @Resolver(() => Category)
 export class CategoryResolver {
   constructor(private readonly categoryService: CategoryService) {}
 
-  @Mutation(() => Category)
-  createCategory(@Args('category') createCategoryInput: CreateCategoryInput) {
-    return this.categoryService.create(createCategoryInput)
+  @Mutation(() => CategoryInput)
+  async createCategory(
+    @Args('category') createCategoryInput: CreateCategoryInput
+  ): Promise<CategoryInput> {
+    return await this.categoryService.create(createCategoryInput)
   }
 
-  @Query(() => [Category])
-  findAllCategory() {
-    return this.categoryService.findAll()
+  @Query(() => [CategoryInput])
+  async findAllCategory(): Promise<CategoryInput[]> {
+    return await this.categoryService.findAll()
   }
 
-  @Query(() => Category)
-  findOneCategory(@Args('id', {type: () => Int}) id: number) {
-    return this.categoryService.findOne(id)
-  }
-
-  @Mutation(() => Category)
-  updateCategory(@Args('category') updateCategoryInput: UpdateCategoryInput) {
-    return this.categoryService.update(updateCategoryInput.id_category, updateCategoryInput)
+  @Query(() => CategoryInput)
+  async findOneCategory(@Args('id', {type: () => Int}) id: number): Promise<CategoryInput> {
+    return await this.categoryService.findOne(id)
   }
 
   @Mutation(() => UpdateResultDto)
-  removeCategory(@Args('id', {type: () => Int}) id: number) {
-    return this.categoryService.delete(id)
+  async updateCategory(
+    @Args('category') updateCategoryInput: UpdateCategoryInput
+  ): Promise<UpdateResultDto> {
+    return await this.categoryService.update(updateCategoryInput.id_category, updateCategoryInput)
+  }
+
+  @Mutation(() => UpdateResultDto)
+  async removeCategory(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.categoryService.delete(id)
   }
 }

@@ -1,6 +1,6 @@
 import {Test, TestingModule} from '@nestjs/testing'
-import {ProductFeatureResolver} from './product_feature.resolver'
-import {ProductFeatureService} from '../services/product_feature.service'
+import {ProductFeatureResolver} from './product-feature.resolver'
+import {ProductFeatureService} from '../services/product-feature.service'
 
 describe('ProductFeatureResolver', () => {
   let resolver: ProductFeatureResolver

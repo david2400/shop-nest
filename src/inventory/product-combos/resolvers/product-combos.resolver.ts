@@ -10,32 +10,34 @@ export class ProductCombosResolver {
   constructor(private readonly productCombosService: ProductCombosService) {}
 
   // @Mutation(() => ProductCombo)
-  // createProductCombo(
+  // async createProductCombo(
   //   @Args('createProductComboInput') createProductComboInput: CreateProductComboInput
   // ) {
-  //   return this.productCombosService.create(createProductComboInput)
+  //   return await this.productCombosService.create(createProductComboInput)
   // }
 
   @Query(() => [ProductCombo])
-  findAllProductCombo() {
-    return this.productCombosService.findAll()
+  async findAllProductCombo() {
+    return await this.productCombosService.findAll()
   }
 
   @Query(() => ProductCombo)
-  findOneProductCombo(@Args('id', {type: () => Int}) id: number) {
-    return this.productCombosService.findOne(id)
+  async findOneProductCombo(@Args('id', {type: () => Int}) id: number) {
+    return await this.productCombosService.findOne(id)
   }
 
-  @Mutation(() => ProductCombo)
-  updateProductCombo(@Args('productCombo') updateProductComboInput: UpdateProductComboInput) {
-    return this.productCombosService.update(
+  @Mutation(() => UpdateResultDto)
+  async updateProductCombo(
+    @Args('productCombo') updateProductComboInput: UpdateProductComboInput
+  ): Promise<UpdateResultDto> {
+    return await this.productCombosService.update(
       updateProductComboInput.id_product_combo,
       updateProductComboInput
     )
   }
 
   @Mutation(() => UpdateResultDto)
-  removeProductCombo(@Args('id', {type: () => Int}) id: number) {
-    return this.productCombosService.delete(id)
+  async removeProductCombo(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.productCombosService.delete(id)
   }
 }

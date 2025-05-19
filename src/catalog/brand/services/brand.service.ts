@@ -1,4 +1,4 @@
-import {HttpException, HttpStatus, Injectable} from '@nestjs/common'
+import {HttpException, HttpStatus, Injectable, NotFoundException} from '@nestjs/common'
 import {InjectRepository} from '@nestjs/typeorm'
 import {Repository, UpdateResult} from 'typeorm'
 import {Brand} from '@modules/catalog/brand/entities/brand.entity'
@@ -7,20 +7,28 @@ import {UpdateBrandInput} from '@modules/catalog/brand/dto/update-brand.input'
 import {Mapper} from '@/common/mapper'
 import {BrandInput} from '../dto/brand.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {GenericService} from '@/common/services'
 
 @Injectable()
-export class BrandService {
+export class BrandService extends GenericService<Brand, BrandInput> {
   constructor(
     @InjectRepository(Brand)
     private readonly brandRepository: Repository<Brand>
-  ) {}
+  ) {
+    super(Brand, BrandInput) // ✅ MUST call super()
+  }
+
+  protected getRepository(): Repository<Brand> {
+    return this.brandRepository
+  }
 
   async createBrand(brand: CreateBrandInput): Promise<BrandInput> {
     try {
-      const newBrand: Brand = this.brandRepository.create(brand)
+      const newBrand: Brand = this.getRepository().create(brand)
 
-      const results: Brand = await this.brandRepository.save(newBrand)
-      const brandDto = Mapper.create().entityToDto(results, BrandInput)
+      const results: Brand = await this.getRepository().save(newBrand)
+
+      const brandDto: BrandInput = Mapper.create().entityToDto(results, BrandInput)
 
       return brandDto
     } catch (error) {
@@ -30,7 +38,7 @@ export class BrandService {
 
   async delete(id: number): Promise<UpdateResultDto> {
     try {
-      const result: UpdateResult = await this.brandRepository.softDelete({id_brand: id})
+      const result: UpdateResult = await this.getRepository().softDelete({id_brand: id})
 
       if (result.affected === 0) {
         throw new HttpException(
@@ -46,26 +54,26 @@ export class BrandService {
     }
   }
 
-  async restore(id: number): Promise<BrandInput> {
-    try {
-      const result = await this.brandRepository.recover({id_brand: id})
-      if (result.delete_at === undefined) {
-        throw new HttpException(
-          {message: 'Brand does not exist or could not be restored!'},
-          HttpStatus.NOT_FOUND
-        )
-      }
-      const brandDto = Mapper.create().entityToDto(result, BrandInput)
-      console.log(brandDto)
-      return brandDto
-    } catch (error) {
-      return error
-    }
-  }
+  // async restore(id: number): Promise<BrandInput> {
+  //   try {
+  //     const result = await this.getRepository().recover({id_brand: id})
+  //     if (result.delete_at === undefined) {
+  //       throw new HttpException(
+  //         {message: 'Brand does not exist or could not be restored!'},
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+  //     const brandDto: BrandInput = Mapper.create().entityToDto(result, BrandInput)
+  //     console.log(brandDto)
+  //     return brandDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   async update(id: number, brand: UpdateBrandInput): Promise<UpdateResultDto> {
     try {
-      const newBrand: Brand = await this.brandRepository.findOneById(id)
+      const newBrand: Brand = await this.getRepository().findOneById(id)
       if (!newBrand) {
         throw new HttpException(
           {message: 'The brand does not exist or could not be modify!'},
@@ -73,38 +81,47 @@ export class BrandService {
         )
       }
 
-      this.brandRepository.merge(newBrand, brand)
+      this.getRepository().merge(newBrand, brand)
 
-      const result: UpdateResult = await this.brandRepository.update(id, newBrand)
-      // if (result.affected === 0) {
-      //   throw new NotFoundException('brand does not exist or could not be modify')
-      // }
+      const result: UpdateResult = await this.getRepository().update(id, newBrand)
+
+      if (result.affected === 0) {
+        throw new NotFoundException('brand does not exist or could not be modify')
+      }
+
       return result
     } catch (error) {
       return error
     }
   }
 
-  async findOneByName(brand: any): Promise<Brand[]> {
+  async findOneByName(brand: any): Promise<BrandInput[]> {
     try {
-      const result = await this.brandRepository.find({
+      const result: Brand[] = await this.getRepository().find({
         where: {name: brand.name},
       })
-      return result
+      const brandDto: BrandInput[] = Mapper.create().convertToListDto(result, BrandInput)
+
+      return brandDto
     } catch (error) {
       return error
     }
   }
 
-  async findOne(id: number): Promise<Brand> {
-    const result = await this.brandRepository.findOne({
-      where: {id_brand: id},
-    })
-    return result
-  }
+  // async findOne(id: number): Promise<BrandInput> {
+  //   const result: Brand = await this.getRepository().findOne({
+  //     where: {id_brand: id},
+  //   })
+  //   const brandDto: BrandInput = Mapper.create().entityToDto(result, BrandInput)
 
-  async findAll(): Promise<Brand[]> {
-    const result = await this.brandRepository.find({})
-    return result
-  }
+  //   return brandDto
+  // }
+
+  // async findAll(): Promise<BrandInput[]> {
+  //   const result = await this.getRepository().find({})
+
+  //   const brandListDto: BrandInput[] = Mapper.create().convertToListDto(result, BrandInput)
+
+  //   return brandListDto
+  // }
 }

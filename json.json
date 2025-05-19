@@ -1,0 +1,338 @@
+{
+  "session_id": "181310961-listres-a1f9bae715ce",
+  "created": "2025-04-12T19:10:43.037Z",
+  "last_updated": "2025-04-25T18:42:42.464Z",
+  "site_id": "MCO",
+  "user_id": 181310961,
+  "status": "ACTIVE",
+  "current_step": "step_one",
+  "steps": {
+    "step_one": {
+      "bricks": [
+        {
+          "id": "step_one_content",
+          "ui_type": "main_brick",
+          "data": null,
+          "bricks": [
+            {
+              "id": "page_breadcrumb",
+              "ui_type": "page_breadcrumb",
+              "data": {
+                "step": 1,
+                "name": "Información del inmueble",
+                "type": "percentage",
+                "done": 0,
+                "left_link": null,
+                "right_link": null
+              },
+              "bricks": null
+            },
+            {
+              "id": "promotion_packs_banner",
+              "ui_type": "banner",
+              "data": {
+                "type": "neutral",
+                "messages": [
+                  {
+                    "text": "¿Eres inmobiliaria? Regístrate y conoce los planes que tenemos para ti.",
+                    "type": null,
+                    "link": null,
+                    "link_description": null,
+                    "hierarchy": null,
+                    "modal": false,
+                    "image": null,
+                    "secondary_link": null,
+                    "secondary_link_description": null
+                  }
+                ],
+                "actions_position": "right",
+                "hierarchy": "quiet",
+                "primary": {
+                  "href": null,
+                  "text": "Inscríbete",
+                  "modifier": null,
+                  "url": null,
+                  "icon": null,
+                  "disabled": null,
+                  "tracks": null,
+                  "external": null,
+                  "label": null,
+                  "type": null
+                },
+                "secondary": null,
+                "primary_url": "https://marketplace.mercadolibre.com.co/usersRegistration/registerUser?realEstateAgency=Y",
+                "secondary_url": null
+              },
+              "bricks": null
+            },
+            {
+              "id": "header_page",
+              "ui_type": "header_page",
+              "data": {
+                "image": "step_one_ml_res",
+                "title": "Empieza describiendo el inmueble",
+                "text": null,
+                "pretitle": "Paso 1 de 2"
+              },
+              "bricks": null
+            },
+            {
+              "id": "category_task",
+              "ui_type": "category_task",
+              "data": {
+                "continue_brick": "category_footer",
+                "is_open": null,
+                "optional": false,
+                "expandable_link": null,
+                "has_validation_errors": false,
+                "type": null,
+                "modifier": null
+              },
+              "bricks": [
+                {
+                  "id": "category_header",
+                  "ui_type": "header",
+                  "data": {
+                    "title": "Elige el inmueble que quieres publicar",
+                    "collapsed_subtitle": null,
+                    "expanded_subtitle": null,
+                    "title_hint": null,
+                    "link_text": null,
+                    "link_connection": null,
+                    "image_url": null,
+                    "track_provider": "GOOGLE_ANALYTICS",
+                    "trackable": false,
+                    "expanded": null,
+                    "aligned_messy": null,
+                    "expanded_subtitle_params": null,
+                    "expanded_subtitle_tooltip": null,
+                    "background_type": null,
+                    "class_name": null,
+                    "child_inline": null,
+                    "show_header_bar": false,
+                    "header_bar_text": null
+                  },
+                  "bricks": null
+                },
+                {
+                  "id": "category_breadcrumb",
+                  "ui_type": "category_breadcrumb",
+                  "data": {
+                    "track_provider": null,
+                    "trackable": null,
+                    "required": false,
+                    "disabled": false,
+                    "validation_errors": null,
+                    "output": "listres-0.temp.category_selector",
+                    "label": null,
+                    "label_params": null,
+                    "optional_key": null,
+                    "title": null,
+                    "continue_connection": "same_step",
+                    "levels": [
+                      {
+                        "id": {
+                          "avoid_title_prediction": true
+                        },
+                        "text": "Apartamentos",
+                        "href": null,
+                        "disabled": false,
+                        "tooltip": null
+                      }
+                    ]
+                  },
+                  "bricks": null
+                },
+                {
+                  "id": "category_selector",
+                  "ui_type": "category_selector",
+                  "data": {
+                    "track_provider": null,
+                    "trackable": null,
+                    "required": true,
+                    "disabled": false,
+                    "validation_errors": null,
+                    "output": "listres-0.temp.category_selector",
+                    "label": null,
+                    "label_params": null,
+                    "optional_key": null,
+                    "option_values": [
+                      {
+                        "option": {
+                          "catalog": {},
+                          "item.category_id": "MCO1473"
+                        },
+                        "option_text": "Arriendo",
+                        "disabled": false,
+                        "disabled_reason": null,
+                        "tooltip": null,
+                        "image": null,
+                        "secondary": null,
+                        "option_type": "DEFAULT",
+                        "secondary_inline": true,
+                        "is_leaf": false,
+                        "attributes": [],
+                        "color": null
+                      },
+                      {
+                        "option": {
+                          "catalog": {},
+                          "item.category_id": "MCO164683"
+                        },
+                        "option_text": "Arriendo Temporal",
+                        "disabled": false,
+                        "disabled_reason": null,
+                        "tooltip": null,
+                        "image": null,
+                        "secondary": null,
+                        "option_type": "DEFAULT",
+                        "secondary_inline": true,
+                        "is_leaf": false,
+                        "attributes": [],
+                        "color": null
+                      },
+                      {
+                        "option": {
+                          "catalog": {},
+                          "item.category_id": "MCO455675"
+                        },
+                        "option_text": "Venta",
+                        "disabled": false,
+                        "disabled_reason": null,
+                        "tooltip": null,
+                        "image": null,
+                        "secondary": null,
+                        "option_type": "DEFAULT",
+                        "secondary_inline": true,
+                        "is_leaf": false,
+                        "attributes": [],
+                        "color": null
+                      }
+                    ],
+                    "value": null,
+                    "connection": "same_step",
+                    "search_data": {
+                      "enabled": false,
+                      "placeholder": null,
+                      "empty_state_data": null
+                    },
+                    "title": "¿Vas a vender o arrendar?",
+                    "levels": [
+                      {
+                        "id": {
+                          "avoid_title_prediction": true
+                        },
+                        "text": "Apartamentos",
+                        "href": null,
+                        "disabled": false,
+                        "tooltip": null
+                      }
+                    ],
+                    "back_option": {
+                      "option": {
+                        "avoid_title_prediction": true
+                      }
+                    },
+                    "trending_option_values": [],
+                    "all_options_label": "category_selector_all_options_label",
+                    "trending_options_label": "category_selector_trending_options_label",
+                    "trending_values_selection_output": "listres-0.temp.trending_values_selection_output"
+                  },
+                  "bricks": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ui_type": "step",
+      "data": {
+        "selected_task_id": null,
+        "confirmed_task_output": "temp.confirmed_task_id",
+        "outputs_with_consequences": [],
+        "metrics": {
+          "analytics": {
+            "business": "CLASSIFIED",
+            "pageVertical": "REAL_ESTATE",
+            "trackCategory": "SELL",
+            "siteId": "MCO",
+            "pathFromRoot": [
+              {
+                "name": "Inmuebles",
+                "id": "MCO1459"
+              },
+              {
+                "name": "Apartamentos",
+                "id": "MCO1472"
+              }
+            ],
+            "categoryId": "MCO1472",
+            "platform": "ml",
+            "dimensions": {
+              "itemAttributes": "default",
+              "reputationLevel": "none",
+              "sellerSegment": "",
+              "flowVersion": "V4",
+              "userType": "normal",
+              "sellerProfile": "NEWBIE",
+              "sellFlowType": "listres",
+              "flowType": "default"
+            }
+          },
+          "gtm": {
+            "profile": "NEWBIE",
+            "stepId": "step_one",
+            "vertical": "REAL_ESTATE",
+            "pageId": "SELL",
+            "user_state": "CO-QUI",
+            "rootCategoryId": "MCO1459",
+            "reg_date": 1429142010000,
+            "sellerSegment": "",
+            "pathToRoot": ["MCO1459", "MCO1472"],
+            "siteId": "MCO",
+            "totalSellerTransactions": 0,
+            "categoryId": "MCO1472"
+          },
+          "melidata": {
+            "seller_reputation": "none",
+            "categorization_flow_successful": false,
+            "category_id": "MCO1472",
+            "seller_segment": "",
+            "chosen_categorization_model": "DOMAIN_DISCOVERY",
+            "item_type": "default",
+            "category_path": ["MCO1459", "MCO1472"],
+            "seller_profile": "NEWBIE",
+            "session_id": "181310961-listres-a1f9bae715ce",
+            "vertical": "real_estate"
+          }
+        },
+        "connections": {
+          "same_step": {
+            "id": "same_step",
+            "force_sync": true,
+            "next_step": "step_one"
+          },
+          "sip_step": {
+            "id": "sip_step",
+            "force_sync": true,
+            "next_step": "start_sip_step"
+          },
+          "continue": {
+            "id": "continue",
+            "force_sync": true,
+            "next_step": "check_registration"
+          }
+        }
+      },
+      "id": "step_one"
+    }
+  },
+  "session_data": {
+    "last_navigated_version_id": "list_res_1.0.0",
+    "mercury_log_indexes": ["fury-sell-list-re-classi-gateway"],
+    "temp": {
+      "metric_init_flow_sent": true,
+      "user_has_debt": false
+    }
+  }
+}

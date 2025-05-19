@@ -1,12 +1,11 @@
-import {PartialType} from '@nestjs/mapped-types'
-import {Field, ID, InputType} from '@nestjs/graphql'
+import {Field, InputType, Int} from '@nestjs/graphql'
 import {IsNumber, IsOptional} from 'class-validator'
 import {CreateBrandInput} from './create-brand.input'
 
 @InputType()
-export class UpdateBrandInput extends PartialType(CreateBrandInput) {
+export class UpdateBrandInput extends CreateBrandInput {
   @IsNumber()
   @IsOptional()
-  @Field(() => ID)
+  @Field(() => Int)
   readonly id_brand: number
 }

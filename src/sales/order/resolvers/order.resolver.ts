@@ -4,33 +4,34 @@ import {Order} from '../entities/order.entity'
 import {CreateOrderInput} from '../dto/create-order.input'
 import {UpdateOrderInput} from '../dto/update-order.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {OrderInput} from '../dto/order.input'
 
 @Resolver(() => Order)
 export class OrderResolver {
   constructor(private readonly orderService: OrderService) {}
 
-  @Mutation(() => Order)
-  createOrder(@Args('order') createOrderInput: CreateOrderInput) {
-    return this.orderService.createOrder(createOrderInput)
+  @Mutation(() => OrderInput)
+  async createOrder(@Args('order') createOrderInput: CreateOrderInput): Promise<OrderInput> {
+    return await this.orderService.createOrder(createOrderInput)
   }
 
-  @Query(() => [Order])
-  findAllOrder() {
-    return this.orderService.findAll()
+  @Query(() => [OrderInput])
+  async findAllOrder(): Promise<OrderInput[]> {
+    return await this.orderService.findAll()
   }
 
-  @Query(() => Order)
-  findOneOrder(@Args('id', {type: () => Int}) id: number) {
-    return this.orderService.findOne(id)
-  }
-
-  @Mutation(() => Order)
-  updateOrder(@Args('order') updateOrderInput: UpdateOrderInput) {
-    return this.orderService.update(updateOrderInput.id_order, updateOrderInput)
+  @Query(() => OrderInput)
+  async findOneOrder(@Args('id', {type: () => Int}) id: number): Promise<OrderInput> {
+    return await this.orderService.findOne(id)
   }
 
   @Mutation(() => UpdateResultDto)
-  removeOrder(@Args('id', {type: () => Int}) id: number) {
-    return this.orderService.delete(id)
+  async updateOrder(@Args('order') updateOrderInput: UpdateOrderInput): Promise<UpdateResultDto> {
+    return await this.orderService.update(updateOrderInput.id_order, updateOrderInput)
+  }
+
+  @Mutation(() => UpdateResultDto)
+  async removeOrder(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.orderService.delete(id)
   }
 }

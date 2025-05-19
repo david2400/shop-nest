@@ -11,26 +11,28 @@ export class CombosResolver {
 
   // @Mutation(() => Combo)
   // createCombo(@Args('createComboInput') createComboInput: CreateComboInput) {
-  //   return this.combosService.create(createComboInput)
+  //   return await this.combosService.create(createComboInput)
   // }
 
   @Query(() => [Combo])
-  findAllCombo() {
-    return this.combosService.findAll()
+  async findAllCombo() {
+    return await this.combosService.findAll()
   }
 
   @Query(() => Combo)
-  findOneCombo(@Args('id', {type: () => Int}) id: number) {
-    return this.combosService.findOne(id)
-  }
-
-  @Mutation(() => Combo)
-  updateCombo(@Args('updateComboInput') updateComboInput: UpdateComboInput) {
-    return this.combosService.update(updateComboInput.id_combo, updateComboInput)
+  async findOneCombo(@Args('id', {type: () => Int}) id: number) {
+    return await this.combosService.findOne(id)
   }
 
   @Mutation(() => UpdateResultDto)
-  removeCombo(@Args('id', {type: () => Int}) id: number) {
-    return this.combosService.delete(id)
+  async updateCombo(
+    @Args('updateComboInput') updateComboInput: UpdateComboInput
+  ): Promise<UpdateResultDto> {
+    return await this.combosService.update(updateComboInput.id_combo, updateComboInput)
+  }
+
+  @Mutation(() => UpdateResultDto)
+  async removeCombo(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.combosService.delete(id)
   }
 }

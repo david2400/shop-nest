@@ -4,36 +4,41 @@ import {CreateSubcategoryInput} from '../dto/create-subcategory.input'
 import {UpdateSubcategoryInput} from '../dto/update-subcategory.input'
 import {Subcategory} from '../entities/subcategory.entity'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {SubcategoryInput} from '../dto/subcategory.input'
 
 @Resolver(() => Subcategory)
 export class SubcategoryResolver {
   constructor(private readonly subcategoryService: SubcategoryService) {}
 
-  @Mutation(() => Subcategory)
-  createSubcategory(@Args('subcategory') createSubcategoryInput: CreateSubcategoryInput) {
-    return this.subcategoryService.createSubcategory(createSubcategoryInput)
+  @Mutation(() => SubcategoryInput)
+  async createSubcategory(
+    @Args('subcategory') createSubcategoryInput: CreateSubcategoryInput
+  ): Promise<SubcategoryInput> {
+    return await this.subcategoryService.createSubcategory(createSubcategoryInput)
   }
 
-  @Query(() => [Subcategory])
-  findAllSubcategory() {
-    return this.subcategoryService.findAll()
+  @Query(() => [SubcategoryInput])
+  async findAllSubcategory(): Promise<SubcategoryInput[]> {
+    return await this.subcategoryService.findAll()
   }
 
-  @Query(() => Subcategory)
-  findOneSubcategory(@Args('id', {type: () => Int}) id: number) {
-    return this.subcategoryService.findOne(id)
+  @Query(() => SubcategoryInput)
+  async findOneSubcategory(@Args('id', {type: () => Int}) id: number): Promise<SubcategoryInput> {
+    return await this.subcategoryService.findOne(id)
   }
 
-  @Mutation(() => Subcategory)
-  updateSubcategory(@Args('subcategory') updateSubcategoryInput: UpdateSubcategoryInput) {
-    return this.subcategoryService.update(
+  @Mutation(() => UpdateResultDto)
+  async updateSubcategory(
+    @Args('subcategory') updateSubcategoryInput: UpdateSubcategoryInput
+  ): Promise<UpdateResultDto> {
+    return await this.subcategoryService.update(
       updateSubcategoryInput.id_subcategory,
       updateSubcategoryInput
     )
   }
 
   @Mutation(() => UpdateResultDto)
-  removeSubcategory(@Args('id', {type: () => Int}) id: number) {
-    return this.subcategoryService.delete(id)
+  async removeSubcategory(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.subcategoryService.delete(id)
   }
 }

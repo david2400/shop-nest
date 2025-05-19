@@ -4,36 +4,41 @@ import {PaymentType} from '../entities/payment-type.entity'
 import {CreatePaymentTypeInput} from '../dto/create-payment-type.input'
 import {UpdatePaymentTypeInput} from '../dto/update-payment-type.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {PaymentTypeInput} from '../dto/payment-type.input'
 
 @Resolver(() => PaymentType)
 export class PaymentTypeResolver {
   constructor(private readonly paymentTypeService: PaymentTypeService) {}
 
-  @Mutation(() => PaymentType)
-  createPaymentType(@Args('paymentType') createPaymentTypeInput: CreatePaymentTypeInput) {
-    return this.paymentTypeService.createPaymentType(createPaymentTypeInput)
+  @Mutation(() => PaymentTypeInput)
+  async createPaymentType(
+    @Args('paymentType') createPaymentTypeInput: CreatePaymentTypeInput
+  ): Promise<PaymentTypeInput> {
+    return await this.paymentTypeService.createPaymentType(createPaymentTypeInput)
   }
 
-  @Query(() => [PaymentType])
-  findAllPaymentType() {
-    return this.paymentTypeService.findAll()
+  @Query(() => [PaymentTypeInput])
+  async findAllPaymentType(): Promise<PaymentTypeInput[]> {
+    return await this.paymentTypeService.findAll()
   }
 
-  @Query(() => PaymentType)
-  findOnePaymentType(@Args('id', {type: () => Int}) id: number) {
-    return this.paymentTypeService.findOne(id)
+  @Query(() => PaymentTypeInput)
+  async findOnePaymentType(@Args('id', {type: () => Int}) id: number): Promise<PaymentTypeInput> {
+    return await this.paymentTypeService.findOne(id)
   }
 
-  @Mutation(() => PaymentType)
-  updatePaymentType(@Args('paymentType') updatePaymentTypeInput: UpdatePaymentTypeInput) {
-    return this.paymentTypeService.update(
+  @Mutation(() => UpdateResultDto)
+  async updatePaymentType(
+    @Args('paymentType') updatePaymentTypeInput: UpdatePaymentTypeInput
+  ): Promise<UpdateResultDto> {
+    return await this.paymentTypeService.update(
       updatePaymentTypeInput.id_payment_type,
       updatePaymentTypeInput
     )
   }
 
   @Mutation(() => UpdateResultDto)
-  removePaymentType(@Args('id', {type: () => Int}) id: number) {
-    return this.paymentTypeService.delete(id)
+  async removePaymentType(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.paymentTypeService.delete(id)
   }
 }

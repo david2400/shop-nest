@@ -10,27 +10,29 @@ export class SupplierResolver {
   constructor(private readonly supplierService: SupplierService) {}
 
   @Mutation(() => Supplier)
-  createSupplier(@Args('supplier') createSupplierInput: CreateSupplierInput) {
-    return this.supplierService.create(createSupplierInput)
+  async createSupplier(@Args('supplier') createSupplierInput: CreateSupplierInput) {
+    return await this.supplierService.create(createSupplierInput)
   }
 
   @Query(() => [Supplier])
-  findAllSupplier() {
-    return this.supplierService.findAll()
+  async findAllSupplier() {
+    return await this.supplierService.findAll()
   }
 
   @Query(() => Supplier)
-  findOneSupplier(@Args('id', {type: () => Int}) id: number) {
-    return this.supplierService.findOne(id)
-  }
-
-  @Mutation(() => Supplier)
-  updateSupplier(@Args('updateSupplierInput') updateSupplierInput: UpdateSupplierInput) {
-    return this.supplierService.update(updateSupplierInput.id_supplier, updateSupplierInput)
+  async findOneSupplier(@Args('id', {type: () => Int}) id: number) {
+    return await this.supplierService.findOne(id)
   }
 
   @Mutation(() => UpdateResultDto)
-  removeSupplier(@Args('id', {type: () => Int}) id: number) {
-    return this.supplierService.delete(id)
+  async updateSupplier(
+    @Args('updateSupplierInput') updateSupplierInput: UpdateSupplierInput
+  ): Promise<UpdateResultDto> {
+    return await this.supplierService.update(updateSupplierInput.id_supplier, updateSupplierInput)
+  }
+
+  @Mutation(() => UpdateResultDto)
+  async removeSupplier(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
+    return await this.supplierService.delete(id)
   }
 }

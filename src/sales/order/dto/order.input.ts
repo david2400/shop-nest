@@ -1,11 +1,34 @@
-import {InputType, PartialType} from '@nestjs/graphql'
+import {Field, ID, Int, ObjectType} from '@nestjs/graphql'
 import {DeepPartial} from 'typeorm'
-import {IsArray, IsOptional, ValidateNested} from 'class-validator'
-import {UpdateOrderInput} from './update-order.input'
+import {
+  IsArray,
+  IsDecimal,
+  IsNotEmpty,
+  IsNumber,
+  IsNumberString,
+  IsOptional,
+  ValidateNested,
+} from 'class-validator'
 import {UpdateProductComboInput} from '@/src/inventory/product-combos/dto/update-product-combo.input'
+import {BaseDto} from '@/common/domain/dto/base.abstract.dto'
 
-@InputType()
-export class OrderInput extends PartialType(UpdateOrderInput) {
+@ObjectType()
+export class OrderInput extends BaseDto {
+  @IsNumber()
+  @IsOptional()
+  @Field(() => ID)
+  readonly id_order: number
+
+  @IsNumberString()
+  @Field(() => Int)
+  complementary_order: string
+
+  @IsNotEmpty()
+  state: string
+
+  @IsDecimal()
+  total: number
+
   @ValidateNested()
   @IsArray()
   @IsOptional()

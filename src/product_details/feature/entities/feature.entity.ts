@@ -9,9 +9,9 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm'
 import {Unit} from '../../units/entities/unit.entity'
-import {TypeProduct} from '../../type_product/entities/type_product.entity'
+import {TypeProduct} from '../../type-product/entities/type-product.entity'
 import {BaseEntity} from '@/common/domain/entities/base.abstract.entities'
-import {ProductFeature} from '../../product_feature/entities/product_feature.entity'
+import {ProductFeature} from '../../product-feature/entities/product-feature.entity'
 
 @Entity('feature')
 @ObjectType()

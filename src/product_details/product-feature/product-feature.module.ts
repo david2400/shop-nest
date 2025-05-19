@@ -1,8 +1,8 @@
 import {Module} from '@nestjs/common'
 import {TypeOrmModule} from '@nestjs/typeorm'
-import {ProductFeatureService} from './services/product_feature.service'
-import {ProductFeatureResolver} from './resolvers/product_feature.resolver'
-import {ProductFeature} from './entities/product_feature.entity'
+import {ProductFeatureService} from './services/product-feature.service'
+import {ProductFeatureResolver} from './resolvers/product-feature.resolver'
+import {ProductFeature} from './entities/product-feature.entity'
 
 @Module({
   imports: [TypeOrmModule.forFeature([ProductFeature])],

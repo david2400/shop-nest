@@ -1,8 +1,9 @@
+import {BaseDto} from '@/common/domain/dto/base.abstract.dto'
 import {InputType, Int, Field} from '@nestjs/graphql'
 import {IsNumber} from 'class-validator'
 
 @InputType()
-export class CreateFavoriteProductInput {
+export class CreateFavoriteProductInput extends BaseDto {
   @IsNumber()
   @Field(() => Int)
   client_id: number

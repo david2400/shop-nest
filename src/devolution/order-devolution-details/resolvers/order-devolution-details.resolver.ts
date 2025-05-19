@@ -10,36 +10,38 @@ export class OrderDevolutionDetailsResolver {
   constructor(private readonly orderDevolutionDetailsService: OrderDevolutionDetailsService) {}
 
   @Mutation(() => OrderDevolutionDetail)
-  createOrderDevolutionDetail(
+  async createOrderDevolutionDetail(
     @Args('orderDevolutionDetail')
     orderDevolutionDetail: CreateOrderDevolutionDetailInput
   ) {
-    return this.orderDevolutionDetailsService.createOrderDevolution(orderDevolutionDetail)
+    return await this.orderDevolutionDetailsService.createOrderDevolution(orderDevolutionDetail)
   }
 
   @Query(() => [OrderDevolutionDetail])
-  findAll() {
-    return this.orderDevolutionDetailsService.findAll()
+  async findAll() {
+    return await this.orderDevolutionDetailsService.findAll()
   }
 
   @Query(() => OrderDevolutionDetail)
-  findOne(@Args('id', {type: () => Int}) id: number) {
-    return this.orderDevolutionDetailsService.findOne(id)
+  async findOne(@Args('id', {type: () => Int}) id: number) {
+    return await this.orderDevolutionDetailsService.findOne(id)
   }
 
-  @Mutation(() => OrderDevolutionDetail)
-  updateOrderDevolutionDetail(
+  @Mutation(() => UpdateResultDto)
+  async updateOrderDevolutionDetail(
     @Args('orderDevolutionDetail')
     orderDevolutionDetail: UpdateOrderDevolutionDetailInput
-  ) {
-    return this.orderDevolutionDetailsService.update(
+  ): Promise<UpdateResultDto> {
+    return await this.orderDevolutionDetailsService.update(
       orderDevolutionDetail.id_order_devolution_detail,
       orderDevolutionDetail
     )
   }
 
   @Mutation(() => UpdateResultDto)
-  removeOrderDevolutionDetail(@Args('id', {type: () => Int}) id: number) {
-    return this.orderDevolutionDetailsService.delete(id)
+  async removeOrderDevolutionDetail(
+    @Args('id', {type: () => Int}) id: number
+  ): Promise<UpdateResultDto> {
+    return await this.orderDevolutionDetailsService.delete(id)
   }
 }

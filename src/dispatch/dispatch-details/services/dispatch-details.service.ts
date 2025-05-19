@@ -1,31 +1,41 @@
-import {HttpException, HttpStatus, Injectable} from '@nestjs/common'
+import {HttpException, HttpStatus, Injectable, NotFoundException} from '@nestjs/common'
 import {InjectRepository} from '@nestjs/typeorm'
 import {Repository, UpdateResult} from 'typeorm'
 import {DispatchDetail} from '../entities/dispatch-detail.entity'
 import {CreateDispatchDetailInput} from '../dto/create-dispatch-detail.input'
 import {UpdateDispatchDetailInput} from '../dto/update-dispatch-detail.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {Mapper} from '@/common/mapper'
+import {DispatchDetailInput} from '../dto/dispatch-detail.input'
+import {GenericService} from '@/common/services'
 
 @Injectable()
-export class DispatchDetailsService {
+export class DispatchDetailsService extends GenericService<DispatchDetail, DispatchDetailInput> {
   constructor(
     @InjectRepository(DispatchDetail)
     private readonly dispatchDetailsRepository: Repository<DispatchDetail>
-  ) {}
+  ) {
+    super(DispatchDetail, DispatchDetailInput)
+  }
 
-  async createDispatchDetail(dispatchDetails: CreateDispatchDetailInput): Promise<DispatchDetail> {
+  protected getRepository(): Repository<DispatchDetail> {
+    return this.dispatchDetailsRepository
+  }
+
+  async createDispatchDetail(
+    dispatchDetails: CreateDispatchDetailInput
+  ): Promise<DispatchDetailInput> {
     try {
-      // const result = await this.findOneByName(dispatchDetails)
+      const newDispatchDetail: DispatchDetail = this.getRepository().create(dispatchDetails)
 
-      // if (result.length != 0) {
-      //   throw new BadRequestException('dispatch details already registered')
-      // }
-      const newDispatchDetail: DispatchDetail =
-        this.dispatchDetailsRepository.create(dispatchDetails)
+      const result: DispatchDetail = await this.getRepository().save(newDispatchDetail)
 
-      const results: DispatchDetail = await this.dispatchDetailsRepository.save(newDispatchDetail)
+      const dispatchDetailDto: DispatchDetailInput = Mapper.create().entityToDto(
+        result,
+        DispatchDetailInput
+      )
 
-      return results
+      return dispatchDetailDto
     } catch (error) {
       return error
     }
@@ -33,7 +43,7 @@ export class DispatchDetailsService {
 
   async delete(id: number): Promise<UpdateResultDto> {
     try {
-      const result: UpdateResult = await this.dispatchDetailsRepository.softDelete({
+      const result: UpdateResult = await this.getRepository().softDelete({
         id_dispatch_detail: id,
       })
 
@@ -43,30 +53,37 @@ export class DispatchDetailsService {
           HttpStatus.NOT_FOUND
         )
       }
+
       return result
     } catch (error) {
       return error
     }
   }
 
-  async restore(id: number): Promise<DispatchDetail> {
-    try {
-      const result = await this.dispatchDetailsRepository.recover({id_dispatch_detail: id})
-      if (result.delete_at === undefined) {
-        throw new HttpException(
-          {message: 'dispatch details does not exist or could not be restored!'},
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async restore(id: number): Promise<DispatchDetailInput> {
+  //   try {
+  //     const result = await this.getRepository().recover({id_dispatch_detail: id})
+  //     if (result.delete_at === undefined) {
+  //       throw new HttpException(
+  //         {message: 'dispatch details does not exist or could not be restored!'},
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+
+  //     const dispatchDetailDto: DispatchDetailInput = Mapper.create().entityToDto(
+  //       result,
+  //       DispatchDetailInput
+  //     )
+
+  //     return dispatchDetailDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   async update(id: number, dispatchDetails: UpdateDispatchDetailInput): Promise<UpdateResultDto> {
     try {
-      const newDispatchDetail: DispatchDetail = await this.dispatchDetailsRepository.findOneById(id)
+      const newDispatchDetail: DispatchDetail = await this.getRepository().findOneById(id)
       if (!newDispatchDetail) {
         throw new HttpException(
           {message: 'The dispatch details does not exist or could not be modify!'},
@@ -74,30 +91,41 @@ export class DispatchDetailsService {
         )
       }
 
-      this.dispatchDetailsRepository.merge(newDispatchDetail, dispatchDetails)
+      this.getRepository().merge(newDispatchDetail, dispatchDetails)
 
-      const result: UpdateResult = await this.dispatchDetailsRepository.update(
-        id,
-        newDispatchDetail
-      )
-      // if (result.affected === 0) {
-      //   throw new NotFoundException('dispatchDetails does not exist or could not be modify')
-      // }
+      const result: UpdateResult = await this.getRepository().update(id, newDispatchDetail)
+
+      if (result.affected === 0) {
+        throw new NotFoundException('dispatchDetails does not exist or could not be modify')
+      }
+
       return result
     } catch (error) {
       return error
     }
   }
 
-  async findOne(id: number): Promise<DispatchDetail> {
-    const result = await this.dispatchDetailsRepository.findOne({
-      where: {id_dispatch_detail: id},
-    })
-    return result
-  }
+  // async findOne(id: number): Promise<DispatchDetailInput> {
+  //   const result: DispatchDetail = await this.getRepository().findOne({
+  //     where: {id_dispatch_detail: id},
+  //   })
 
-  async findAll(): Promise<DispatchDetail[]> {
-    const result = await this.dispatchDetailsRepository.find({})
-    return result
-  }
+  //   const dispatchDetailDto: DispatchDetailInput = Mapper.create().entityToDto(
+  //     result,
+  //     DispatchDetailInput
+  //   )
+
+  //   return dispatchDetailDto
+  // }
+
+  // async findAll(): Promise<DispatchDetailInput[]> {
+  //   const result: DispatchDetail[] = await this.getRepository().find({})
+
+  //   const dispatchDetailDto: DispatchDetailInput[] = Mapper.create().convertToListDto(
+  //     result,
+  //     DispatchDetailInput
+  //   )
+
+  //   return dispatchDetailDto
+  // }
 }

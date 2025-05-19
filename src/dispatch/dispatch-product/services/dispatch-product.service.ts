@@ -5,29 +5,37 @@ import {DispatchProduct} from '@modules/dispatch/dispatch-product/entities/dispa
 import {CreateDispatchProductInput} from '@modules/dispatch/dispatch-product/dto/create-dispatch-product.input'
 import {UpdateDispatchProductInput} from '@modules/dispatch/dispatch-product/dto/update-dispatch-product.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {DispatchProductInput} from '../dto/dispatch-product.input'
+import {Mapper} from '@/common/mapper'
+import {GenericService} from '@/common/services'
 
 @Injectable()
-export class DispatchProductService {
+export class DispatchProductService extends GenericService<DispatchProduct, DispatchProductInput> {
   constructor(
     @InjectRepository(DispatchProduct)
     private readonly dispatchProductRepository: Repository<DispatchProduct>
-  ) {}
+  ) {
+    super(DispatchProduct, DispatchProductInput)
+  }
+
+  protected getRepository(): Repository<DispatchProduct> {
+    return this.dispatchProductRepository
+  }
 
   async createDispatchProduct(
     dispatchProduct: CreateDispatchProductInput
-  ): Promise<DispatchProduct> {
+  ): Promise<DispatchProductInput> {
     try {
-      // const result = await this.findOneByName(dispatchProduct)
+      const newDispatchProduct: DispatchProduct = this.getRepository().create(dispatchProduct)
 
-      // if (result.length != 0) {
-      //   throw new BadRequestException('DispatchProduct already registered')
-      // }
-      const newDispatchProduct: DispatchProduct =
-        this.dispatchProductRepository.create(dispatchProduct)
+      const result: DispatchProduct = await this.getRepository().save(newDispatchProduct)
 
-      const results: DispatchProduct = await this.dispatchProductRepository.save(newDispatchProduct)
+      const dispatchProductDto: DispatchProductInput = Mapper.create().entityToDto(
+        result,
+        DispatchProductInput
+      )
 
-      return results
+      return dispatchProductDto
     } catch (error) {
       return error
     }
@@ -35,7 +43,7 @@ export class DispatchProductService {
 
   async delete(id: number): Promise<UpdateResultDto> {
     try {
-      const result: UpdateResult = await this.dispatchProductRepository.softDelete({
+      const result: UpdateResult = await this.getRepository().softDelete({
         id_dispatch_product: id,
       })
 
@@ -51,25 +59,31 @@ export class DispatchProductService {
     }
   }
 
-  async restore(id: number): Promise<DispatchProduct> {
-    try {
-      const result = await this.dispatchProductRepository.recover({id_dispatch_product: id})
-      if (result.delete_at === undefined) {
-        throw new HttpException(
-          {message: 'DispatchProduct does not exist or could not be restored!'},
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async restore(id: number): Promise<DispatchProductInput> {
+  //   try {
+  //     const result = await this.getRepository().recover({id_dispatch_product: id})
+
+  //     if (result.delete_at === undefined) {
+  //       throw new HttpException(
+  //         {message: 'DispatchProduct does not exist or could not be restored!'},
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+
+  //     const dispatchProductDto: DispatchProductInput = Mapper.create().entityToDto(
+  //       result,
+  //       DispatchProductInput
+  //     )
+
+  //     return dispatchProductDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   async update(id: number, dispatchProduct: UpdateDispatchProductInput): Promise<UpdateResultDto> {
     try {
-      const newDispatchProduct: DispatchProduct =
-        await this.dispatchProductRepository.findOneById(id)
+      const newDispatchProduct: DispatchProduct = await this.getRepository().findOneById(id)
       if (!newDispatchProduct) {
         throw new HttpException(
           {message: 'The dispatchProduct does not exist or could not be modify!'},
@@ -77,12 +91,9 @@ export class DispatchProductService {
         )
       }
 
-      this.dispatchProductRepository.merge(newDispatchProduct, dispatchProduct)
+      this.getRepository().merge(newDispatchProduct, dispatchProduct)
 
-      const result: UpdateResult = await this.dispatchProductRepository.update(
-        id,
-        newDispatchProduct
-      )
+      const result: UpdateResult = await this.getRepository().update(id, newDispatchProduct)
       // if (result.affected === 0) {
       //   throw new NotFoundException('dispatchProduct does not exist or could not be modify')
       // }
@@ -92,15 +103,27 @@ export class DispatchProductService {
     }
   }
 
-  async findOne(id: number): Promise<DispatchProduct> {
-    const result = await this.dispatchProductRepository.findOne({
-      where: {id_dispatch_product: id},
-    })
-    return result
-  }
+  // async findOne(id: number): Promise<DispatchProductInput> {
+  //   const result: DispatchProduct = await this.getRepository().findOne({
+  //     where: {id_dispatch_product: id},
+  //   })
 
-  async findAll(): Promise<DispatchProduct[]> {
-    const result = await this.dispatchProductRepository.find({})
-    return result
-  }
+  //   const dispatchProductDto: DispatchProductInput = Mapper.create().entityToDto(
+  //     result,
+  //     DispatchProductInput
+  //   )
+
+  //   return dispatchProductDto
+  // }
+
+  // async findAll(): Promise<DispatchProductInput[]> {
+  //   const result: DispatchProduct[] = await this.getRepository().find({})
+
+  //   const dispatchProductDto: DispatchProductInput[] = Mapper.create().convertToListDto(
+  //     result,
+  //     DispatchProductInput
+  //   )
+
+  //   return dispatchProductDto
+  // }
 }

@@ -5,17 +5,26 @@ import {Repository} from 'typeorm'
 // import {UpdateCustomizationInput} from './dto/update-customization.input'
 import {Customization} from '../entities/customization.entity'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {CustomizationInput} from '../dto/customization.input'
+// import {Mapper} from '@/common/mapper'
+import {GenericService} from '@/common/services'
 
 @Injectable()
-export class CustomizationService {
+export class CustomizationService extends GenericService<Customization, CustomizationInput> {
   constructor(
     @InjectRepository(Customization)
     private readonly customizationRepository: Repository<Customization>
     // private productService: ProductService
-  ) {}
+  ) {
+    super(Customization, CustomizationInput)
+  }
+
+  protected getRepository(): Repository<Customization> {
+    return this.customizationRepository
+  }
 
   // async create(customization: CreateCustomizationInput): Promise<any> {
-  //   const newCustomization = this.customizationRepository.create(customization)
+  //   const newCustomization = this.getRepository().create(customization)
 
   //   const products = await this.productService.findByIds(customization.customization_product)
   //   if (products.length == 0 || products.length < customization.customization_product.length) {
@@ -23,15 +32,15 @@ export class CustomizationService {
   //   }
   //   newCustomization.customization_product = products
 
-  //   this.customizationRepository.merge(newCustomization, customization)
+  //   this.getRepository().merge(newCustomization, customization)
 
-  //   const results = await this.customizationRepository.save(newCustomization)
+  //   const results = await this.getRepository().save(newCustomization)
 
   //   return results
   // }
 
   async delete(id: number): Promise<UpdateResultDto> {
-    const result = await this.customizationRepository.softDelete({id_customization: id})
+    const result = await this.getRepository().softDelete({id_customization: id})
 
     if (result.affected === 0) {
       throw new HttpException(
@@ -42,16 +51,21 @@ export class CustomizationService {
     return result
   }
 
-  async restore(id: number) {
-    const result = await this.customizationRepository.recover({id_customization: id})
-    if (result.delete_at === undefined) {
-      throw new HttpException(
-        {message: 'The customization does not exist or could not be restored!'},
-        HttpStatus.NOT_FOUND
-      )
-    }
-    return result
-  }
+  // async restore(id: number): Promise<CustomizationInput> {
+  //   const result = await this.getRepository().recover({id_customization: id})
+  //   if (result.delete_at === undefined) {
+  //     throw new HttpException(
+  //       {message: 'The customization does not exist or could not be restored!'},
+  //       HttpStatus.NOT_FOUND
+  //     )
+  //   }
+
+  //   const custumizationDto: CustomizationInput = Mapper.create().entityToDto(
+  //     result,
+  //     CustomizationInput
+  //   )
+  //   return custumizationDto
+  // }
 
   // async update(id: number, customization: UpdateCustomizationInput): Promise<any> {
   //   const newCustomization = await this.findOne(id)
@@ -71,29 +85,38 @@ export class CustomizationService {
   //     newCustomization.customization_product = products
   //   }
 
-  //   this.customizationRepository.merge(newCustomization, customization)
+  //   this.getRepository().merge(newCustomization, customization)
 
-  //   const result = await this.customizationRepository.save(newCustomization)
+  //   const result = await this.getRepository().save(newCustomization)
 
   //   return result
   // }
 
   // async findOneByClient(customization: any): Promise<Customization[]> {
-  //   const result = await this.customizationRepository.find({
+  //   const result = await this.getRepository().find({
   //     where: {client: {id: customization.Client}},
   //   })
   //   return result
   // }
 
-  async findOne(id: number): Promise<Customization> {
-    const result = await this.customizationRepository.findOne({
-      where: {id_customization: id},
-    })
-    return result
-  }
+  // async findOne(id: number): Promise<CustomizationInput> {
+  //   const result = await this.getRepository().findOne({
+  //     where: {id_customization: id},
+  //   })
+  //   const custumizationDto: CustomizationInput = Mapper.create().entityToDto(
+  //     result,
+  //     CustomizationInput
+  //   )
+  //   return custumizationDto
+  // }
 
-  async findAll(): Promise<Customization[]> {
-    const result = await this.customizationRepository.find({withDeleted: true})
-    return result
-  }
+  // async findAll(): Promise<CustomizationInput[]> {
+  //   const result = await this.getRepository().find({withDeleted: true})
+
+  //   const custumizationDto: CustomizationInput[] = Mapper.create().convertToListDto(
+  //     result,
+  //     CustomizationInput
+  //   )
+  //   return custumizationDto
+  // }
 }

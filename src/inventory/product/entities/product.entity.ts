@@ -17,7 +17,7 @@ import {BaseEntity} from '@/common/domain/entities/base.abstract.entities'
 import {Customization} from '@/src/client/customization/entities/customization.entity'
 import {Subcategory} from '@/src/catalog/subcategory/entities/subcategory.entity'
 import {ProductCombo} from '../../product-combos/entities/product-combo.entity'
-import {ProductFeature} from '@/src/product_details/product_feature/entities/product_feature.entity'
+import {ProductFeature} from '@/src/product_details/product-feature/entities/product-feature.entity'
 
 @Entity('product')
 @ObjectType()

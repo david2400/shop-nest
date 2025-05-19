@@ -1,30 +1,44 @@
-import {HttpException, HttpStatus, Injectable} from '@nestjs/common'
+import {HttpException, HttpStatus, Injectable, NotFoundException} from '@nestjs/common'
 import {InjectRepository} from '@nestjs/typeorm'
 import {Repository, UpdateResult} from 'typeorm'
 import {PaymentType} from '../entities/payment-type.entity'
 import {CreatePaymentTypeInput} from '../dto/create-payment-type.input'
 import {UpdatePaymentTypeInput} from '../dto/update-payment-type.input'
 import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
+import {PaymentTypeInput} from '../dto/payment-type.input'
+import {Mapper} from '@/common/mapper'
+import {GenericService} from '@/common/services'
 
 @Injectable()
-export class PaymentTypeService {
+export class PaymentTypeService extends GenericService<PaymentType, PaymentTypeInput> {
   constructor(
     @InjectRepository(PaymentType)
     private readonly paymentTypeRepository: Repository<PaymentType>
-  ) {}
+  ) {
+    super(PaymentType, PaymentTypeInput) // ✅ MUST call super()
+  }
 
-  async createPaymentType(paymentType: CreatePaymentTypeInput): Promise<PaymentType> {
+  protected getRepository(): Repository<PaymentType> {
+    return this.paymentTypeRepository
+  }
+
+  async createPaymentType(paymentType: CreatePaymentTypeInput): Promise<PaymentTypeInput> {
     try {
       // const result = await this.findOneByName(paymentType)
 
       // if (result.length != 0) {
       //   throw new BadRequestException('PaymentType already registered')
       // }
-      const newPaymentType: PaymentType = this.paymentTypeRepository.create(paymentType)
+      const newPaymentType: PaymentType = this.getRepository().create(paymentType)
 
-      const results: PaymentType = await this.paymentTypeRepository.save(newPaymentType)
+      const results: PaymentType = await this.getRepository().save(newPaymentType)
 
-      return results
+      const paymentTypeDto: PaymentTypeInput = Mapper.create().entityToDto(
+        results,
+        PaymentTypeInput
+      )
+
+      return paymentTypeDto
     } catch (error) {
       return error
     }
@@ -32,7 +46,7 @@ export class PaymentTypeService {
 
   async delete(id: number): Promise<UpdateResultDto> {
     try {
-      const result: UpdateResult = await this.paymentTypeRepository.softDelete({
+      const result: UpdateResult = await this.getRepository().softDelete({
         id_payment_type: id,
       })
 
@@ -48,24 +62,30 @@ export class PaymentTypeService {
     }
   }
 
-  async restore(id: number): Promise<PaymentType> {
-    try {
-      const result = await this.paymentTypeRepository.recover({id_payment_type: id})
-      if (result.delete_at === undefined) {
-        throw new HttpException(
-          {message: 'PaymentType does not exist or could not be restored!'},
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async restore(id: number): Promise<PaymentTypeInput> {
+  //   try {
+  //     const results = await this.getRepository().recover({id_payment_type: id})
+  //     if (results.delete_at === undefined) {
+  //       throw new HttpException(
+  //         {message: 'PaymentType does not exist or could not be restored!'},
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+
+  //     const paymentTypeDto: PaymentTypeInput = Mapper.create().entityToDto(
+  //       results,
+  //       PaymentTypeInput
+  //     )
+
+  //     return paymentTypeDto
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   async update(id: number, paymentType: UpdatePaymentTypeInput): Promise<UpdateResultDto> {
     try {
-      const newPaymentType: PaymentType = await this.paymentTypeRepository.findOneById(id)
+      const newPaymentType: PaymentType = await this.getRepository().findOneById(id)
       if (!newPaymentType) {
         throw new HttpException(
           {message: 'The paymentType does not exist or could not be modify!'},
@@ -73,27 +93,37 @@ export class PaymentTypeService {
         )
       }
 
-      this.paymentTypeRepository.merge(newPaymentType, paymentType)
+      this.getRepository().merge(newPaymentType, paymentType)
 
-      const result: UpdateResult = await this.paymentTypeRepository.update(id, newPaymentType)
-      // if (result.affected === 0) {
-      //   throw new NotFoundException('paymentType does not exist or could not be modify')
-      // }
+      const result: UpdateResult = await this.getRepository().update(id, newPaymentType)
+
+      if (result.affected === 0) {
+        throw new NotFoundException('paymentType does not exist or could not be modify')
+      }
+
       return result
     } catch (error) {
       return error
     }
   }
 
-  async findOne(id: number): Promise<PaymentType> {
-    const result = await this.paymentTypeRepository.findOne({
-      where: {id_payment_type: id},
-    })
-    return result
-  }
+  // async findOne(id: number): Promise<PaymentTypeInput> {
+  //   const results: PaymentType = await this.getRepository().findOne({
+  //     where: {id_payment_type: id},
+  //   })
+  //   const paymentTypeDto: PaymentTypeInput = Mapper.create().entityToDto(results, PaymentTypeInput)
 
-  async findAll(): Promise<PaymentType[]> {
-    const result = await this.paymentTypeRepository.find({})
-    return result
-  }
+  //   return paymentTypeDto
+  // }
+
+  // async findAll(): Promise<PaymentTypeInput[]> {
+  //   const results: PaymentType[] = await this.getRepository().find({})
+
+  //   const paymentTypeDto: PaymentTypeInput[] = Mapper.create().convertToListDto(
+  //     results,
+  //     PaymentTypeInput
+  //   )
+
+  //   return paymentTypeDto
+  // }
 }
