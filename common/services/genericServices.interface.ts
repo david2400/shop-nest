@@ -1,4 +1,8 @@
+import {UpdateResultDto} from '../domain/dto/update-result.dto'
+
 export interface IGenericServices<D> {
+  deleteById(id: number): Promise<UpdateResultDto>
+
   restoreById(id: number): Promise<D>
 
   findOne(id: number): Promise<D>

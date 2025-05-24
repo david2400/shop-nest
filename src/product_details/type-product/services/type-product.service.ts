@@ -66,25 +66,25 @@ export class TypeProductService extends GenericService<TypeProduct, TypeProductI
     }
   }
 
-  async deleteTypeProduct(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_type_product: id,
-      })
+  // async deleteTypeProduct(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       id_type_product: id,
+  //     })
 
-      if (result.affected === 0) {
-        throw new HttpException(
-          'type product  does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
-      // const newResult = Mapper.create().entityToDto(result, UpdateResultDto)
-      console.log(result)
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     if (result.affected === 0) {
+  //       throw new HttpException(
+  //         'type product  does not exist or could not be deleted!',
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+  //     // const newResult = Mapper.create().entityToDto(result, UpdateResultDto)
+  //     console.log(result)
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restoreTypeProduct(id: number): Promise<TypeProductInput> {
   //   try {

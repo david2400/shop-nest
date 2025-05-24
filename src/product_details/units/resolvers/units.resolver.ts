@@ -32,6 +32,6 @@ export class UnitsResolver {
 
   @Mutation(() => UpdateResultDto)
   async remove(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.unitsService.delete(id)
+    return await this.unitsService.deleteById(id)
   }
 }

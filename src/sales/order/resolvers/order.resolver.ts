@@ -32,6 +32,6 @@ export class OrderResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeOrder(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.orderService.delete(id)
+    return await this.orderService.deleteById(id)
   }
 }

@@ -32,7 +32,7 @@ export class BrandResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeBrand(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.brandService.delete(id)
+    return await this.brandService.deleteById(id)
   }
 
   @Mutation(() => BrandInput)

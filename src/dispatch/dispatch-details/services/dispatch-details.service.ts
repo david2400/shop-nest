@@ -41,24 +41,24 @@ export class DispatchDetailsService extends GenericService<DispatchDetail, Dispa
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_dispatch_detail: id,
-      })
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       id_dispatch_detail: id,
+  //     })
 
-      if (result.affected === 0) {
-        throw new HttpException(
-          'dispatch details does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
+  //     if (result.affected === 0) {
+  //       throw new HttpException(
+  //         'dispatch details does not exist or could not be deleted!',
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
 
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<DispatchDetailInput> {
   //   try {

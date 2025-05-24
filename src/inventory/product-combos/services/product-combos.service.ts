@@ -45,19 +45,19 @@ export class ProductCombosService extends GenericService<ProductCombo, ProductCo
   //   }
   // }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_product_combo: id,
-      })
-      if (result.affected === 0) {
-        throw new NotFoundException('subcategory does not exist or could not be deleted')
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       id_product_combo: id,
+  //     })
+  //     if (result.affected === 0) {
+  //       throw new NotFoundException('subcategory does not exist or could not be deleted')
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number) {
   //   try {

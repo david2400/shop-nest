@@ -41,23 +41,23 @@ export class FeatureService extends GenericService<Feature, FeatureInput> {
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_feature: id,
-      })
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       id_feature: id,
+  //     })
 
-      if (result.affected === 0) {
-        throw new HttpException(
-          'Feature does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     if (result.affected === 0) {
+  //       throw new HttpException(
+  //         'Feature does not exist or could not be deleted!',
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<FeatureInput> {
   //   try {

@@ -1,10 +1,9 @@
-import {HttpException, HttpStatus, Injectable} from '@nestjs/common'
+import {Injectable} from '@nestjs/common'
 import {InjectRepository} from '@nestjs/typeorm'
 import {Repository} from 'typeorm'
 // import {CreateCustomizationInput} from './dto/create-customization.input'
 // import {UpdateCustomizationInput} from './dto/update-customization.input'
 import {Customization} from '../entities/customization.entity'
-import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 import {CustomizationInput} from '../dto/customization.input'
 // import {Mapper} from '@/common/mapper'
 import {GenericService} from '@/common/services'
@@ -39,17 +38,17 @@ export class CustomizationService extends GenericService<Customization, Customiz
   //   return results
   // }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    const result = await this.getRepository().softDelete({id_customization: id})
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   const result = await this.getRepository().softDelete({id_customization: id})
 
-    if (result.affected === 0) {
-      throw new HttpException(
-        {message: 'The customization does not exist or could not be deleted!'},
-        HttpStatus.NOT_FOUND
-      )
-    }
-    return result
-  }
+  //   if (result.affected === 0) {
+  //     throw new HttpException(
+  //       {message: 'The customization does not exist or could not be deleted!'},
+  //       HttpStatus.NOT_FOUND
+  //     )
+  //   }
+  //   return result
+  // }
 
   // async restore(id: number): Promise<CustomizationInput> {
   //   const result = await this.getRepository().recover({id_customization: id})

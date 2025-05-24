@@ -41,6 +41,6 @@ export class DispatchDetailsResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeDispatchDetail(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.dispatchDetailsService.delete(id)
+    return await this.dispatchDetailsService.deleteById(id)
   }
 }

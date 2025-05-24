@@ -33,6 +33,6 @@ export class TrackingResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeTracking(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.trackingService.delete(id)
+    return await this.trackingService.deleteById(id)
   }
 }

@@ -41,6 +41,6 @@ export class OrderDevolutionResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeOrderDevolution(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.devolutionService.delete(id)
+    return await this.devolutionService.deleteById(id)
   }
 }

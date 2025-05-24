@@ -38,6 +38,6 @@ export class ProductFeatureResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeProductFeature(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.productFeatureService.delete(id)
+    return await this.productFeatureService.deleteById(id)
   }
 }

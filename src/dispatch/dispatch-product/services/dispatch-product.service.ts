@@ -41,23 +41,23 @@ export class DispatchProductService extends GenericService<DispatchProduct, Disp
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_dispatch_product: id,
-      })
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       id_dispatch_product: id,
+  //     })
 
-      if (result.affected === 0) {
-        throw new HttpException(
-          'DispatchProduct does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     if (result.affected === 0) {
+  //       throw new HttpException(
+  //         'DispatchProduct does not exist or could not be deleted!',
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<DispatchProductInput> {
   //   try {

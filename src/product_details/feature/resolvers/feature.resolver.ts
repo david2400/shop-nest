@@ -26,7 +26,7 @@ export class FeatureResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeFeature(@Args('id') id: number): Promise<UpdateResultDto> {
-    return await this.featureService.delete(id)
+    return await this.featureService.deleteById(id)
   }
 
   @Query(() => [FeatureInput])

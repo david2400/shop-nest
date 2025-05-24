@@ -33,6 +33,6 @@ export class SupplierResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeSupplier(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.supplierService.delete(id)
+    return await this.supplierService.deleteById(id)
   }
 }

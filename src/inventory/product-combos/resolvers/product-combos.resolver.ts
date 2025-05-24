@@ -38,6 +38,6 @@ export class ProductCombosResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeProductCombo(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.productCombosService.delete(id)
+    return await this.productCombosService.deleteById(id)
   }
 }

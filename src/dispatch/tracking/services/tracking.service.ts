@@ -1,10 +1,9 @@
-import {HttpException, HttpStatus, Injectable} from '@nestjs/common'
+import {Injectable} from '@nestjs/common'
 import {InjectRepository} from '@nestjs/typeorm'
-import {Repository, UpdateResult} from 'typeorm'
+import {Repository} from 'typeorm'
 import {Tracking} from '@modules/dispatch/tracking/entities/tracking.entity'
 // import {CreateTrackingInput} from '@modules/dispatch/tracking/dto/create-tracking.input'
 // import {UpdateTrackingInput} from '@modules/dispatch/tracking/dto/update-tracking.input'
-import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 import {TrackingInput} from '../dto/tracking.input'
 // import {Mapper} from '@/common/mapper'
 import {GenericService} from '@/common/services'
@@ -36,21 +35,21 @@ export class TrackingService extends GenericService<Tracking, TrackingInput> {
   //   }
   // }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({id_trancking: id})
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({id_trancking: id})
 
-      if (result.affected === 0) {
-        throw new HttpException(
-          'Tracking does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     if (result.affected === 0) {
+  //       throw new HttpException(
+  //         'Tracking does not exist or could not be deleted!',
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<TrackingInput> {
   //   try {

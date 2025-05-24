@@ -43,6 +43,6 @@ export class ProductResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeProduct(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.productService.delete(id)
+    return await this.productService.deleteById(id)
   }
 }

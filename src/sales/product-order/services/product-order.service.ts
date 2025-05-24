@@ -40,19 +40,19 @@ export class ProductOrderService extends GenericService<ProductOrder, ProductOrd
   //   }
   // }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_product_order: id,
-      })
-      if (result.affected === 0) {
-        throw new NotFoundException('subcategory does not exist or could not be deleted')
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       id_product_order: id,
+  //     })
+  //     if (result.affected === 0) {
+  //       throw new NotFoundException('subcategory does not exist or could not be deleted')
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<ProductOrderInput> {
   //   try {

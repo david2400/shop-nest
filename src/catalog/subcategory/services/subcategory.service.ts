@@ -1,10 +1,4 @@
-import {
-  BadRequestException,
-  HttpException,
-  HttpStatus,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common'
+import {HttpException, HttpStatus, Injectable, NotFoundException} from '@nestjs/common'
 import {InjectRepository} from '@nestjs/typeorm'
 import {Repository, UpdateResult} from 'typeorm'
 import {Subcategory} from '../entities/subcategory.entity'
@@ -44,18 +38,18 @@ export class SubcategoryService extends GenericService<Subcategory, SubcategoryI
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({id_subcategory: id})
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({id_subcategory: id})
 
-      if (result.affected === 0) {
-        throw new BadRequestException('subcategory does not exist or could not be deleted')
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     if (result.affected === 0) {
+  //       throw new BadRequestException('subcategory does not exist or could not be deleted')
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<Subcategory> {
   //   try {

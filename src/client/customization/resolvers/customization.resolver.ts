@@ -38,6 +38,6 @@ export class CustomizationResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeCustomization(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.customizationService.delete(id)
+    return await this.customizationService.deleteById(id)
   }
 }

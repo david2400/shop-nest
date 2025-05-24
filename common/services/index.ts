@@ -8,10 +8,12 @@ import {
   DataSource,
   FindOptionsWhere,
   DeepPartial,
+  UpdateResult,
   // FindManyOptions,
 } from 'typeorm'
 import {Mapper} from '../mapper'
 import {IGenericServices} from './genericServices.interface'
+import {UpdateResultDto} from '../domain/dto/update-result.dto'
 // import {Mapper} from '../mapper'
 
 @Injectable()
@@ -36,6 +38,25 @@ export abstract class GenericService<T, D> implements IGenericServices<D> {
     )
 
     return primaryGeneratedColumn?.databaseName // <-- Nombre en la base de datos
+  }
+
+  async deleteById(id: number): Promise<UpdateResultDto> {
+    try {
+      const column = this.getPrimaryGeneratedColumnName()
+      const where = {[column]: id} as FindOptionsWhere<T>
+
+      const result: UpdateResult = await this.getRepository().softDelete(where)
+
+      if (result.affected === 0) {
+        throw new HttpException(
+          'MotiveDevolution does not exist or could not be deleted!',
+          HttpStatus.NOT_FOUND
+        )
+      }
+      return result
+    } catch (error) {
+      return error
+    }
   }
 
   async restoreById(id: number): Promise<D> {

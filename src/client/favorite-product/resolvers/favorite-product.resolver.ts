@@ -35,6 +35,6 @@ export class FavoriteProductResolver {
 
   @Mutation(() => UpdateResultDto)
   removeFavoriteProduct(@Args('id', {type: () => Int}) id: number) {
-    return this.favoriteProductService.delete(id)
+    return this.favoriteProductService.deleteById(id)
   }
 }

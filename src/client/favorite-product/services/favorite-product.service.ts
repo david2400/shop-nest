@@ -1,16 +1,14 @@
 import {
   Injectable,
-  NotFoundException,
   // NotFoundException
 } from '@nestjs/common'
-import {Repository, UpdateResult} from 'typeorm'
+import {Repository} from 'typeorm'
 import {InjectRepository} from '@nestjs/typeorm'
 // import {CreateFavoriteProductInput} from '../dto/create-favorite-product.input'
 // import {UpdateFavoriteProductInput} from '../dto/update-favorite-product.input'
 import {FavoriteProduct} from '../entities/favorite-product.entity'
 import {ProductService} from '@modules/inventory/product/services/product.service'
 import {CreateFavoriteProductInput} from '../dto/create-favorite-product.input'
-import {UpdateResultDto} from '@/common/domain/dto/update-result.dto'
 import {FavoriteProductInput} from '../dto/favorite-product.input'
 import {Mapper} from '@/common/mapper'
 import {GenericService} from '@/common/services'
@@ -47,19 +45,19 @@ export class FavoriteProductService extends GenericService<FavoriteProduct, Favo
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_favorite_product: id,
-      })
-      if (result.affected === 0) {
-        throw new NotFoundException('subcategory does not exist or could not be deleted')
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       id_favorite_product: id,
+  //     })
+  //     if (result.affected === 0) {
+  //       throw new NotFoundException('subcategory does not exist or could not be deleted')
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   async restoreByUser(idClient: number, idProduct: number): Promise<FavoriteProductInput> {
     try {

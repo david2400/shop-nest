@@ -33,6 +33,6 @@ export class CombosResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeCombo(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.combosService.delete(id)
+    return await this.combosService.deleteById(id)
   }
 }

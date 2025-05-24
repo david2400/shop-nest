@@ -36,23 +36,23 @@ export class BrandService extends GenericService<Brand, BrandInput> {
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({id_brand: id})
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({id_brand: id})
 
-      if (result.affected === 0) {
-        throw new HttpException(
-          'Brand does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
-      // const newResult = Mapper.create().entityToDto(result, UpdateResultDto)
-      console.log(result)
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     if (result.affected === 0) {
+  //       throw new HttpException(
+  //         'Brand does not exist or could not be deleted!',
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+  //     // const newResult = Mapper.create().entityToDto(result, UpdateResultDto)
+  //     console.log(result)
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<BrandInput> {
   //   try {

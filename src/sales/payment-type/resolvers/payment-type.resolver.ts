@@ -39,6 +39,6 @@ export class PaymentTypeResolver {
 
   @Mutation(() => UpdateResultDto)
   async removePaymentType(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.paymentTypeService.delete(id)
+    return await this.paymentTypeService.deleteById(id)
   }
 }

@@ -42,6 +42,6 @@ export class OrderDevolutionDetailsResolver {
   async removeOrderDevolutionDetail(
     @Args('id', {type: () => Int}) id: number
   ): Promise<UpdateResultDto> {
-    return await this.orderDevolutionDetailsService.delete(id)
+    return await this.orderDevolutionDetailsService.deleteById(id)
   }
 }

@@ -44,16 +44,16 @@ export class CombosService extends GenericService<Combo, ComboInput> {
   //   return results
   // }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    const result = await this.getRepository().softDelete({id_combo: id})
-    if (result.affected === 0) {
-      throw new HttpException(
-        {message: 'The combo does not exist or could not be deleted!'},
-        HttpStatus.NOT_FOUND
-      )
-    }
-    return result
-  }
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   const result = await this.getRepository().softDelete({id_combo: id})
+  //   if (result.affected === 0) {
+  //     throw new HttpException(
+  //       {message: 'The combo does not exist or could not be deleted!'},
+  //       HttpStatus.NOT_FOUND
+  //     )
+  //   }
+  //   return result
+  // }
 
   // async restore(id: number) {
   //   const result = await this.getRepository().recover({id_combo: id})

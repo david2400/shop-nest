@@ -39,6 +39,6 @@ export class SubcategoryResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeSubcategory(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.subcategoryService.delete(id)
+    return await this.subcategoryService.deleteById(id)
   }
 }

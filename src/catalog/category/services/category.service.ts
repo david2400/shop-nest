@@ -36,19 +36,19 @@ export class CategoryService extends GenericService<Category, CategoryInput> {
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({id_category: id})
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({id_category: id})
 
-      if (result.affected === 0) {
-        throw new NotFoundException('subcategory does not exist or could not be deleted')
-      }
+  //     if (result.affected === 0) {
+  //       throw new NotFoundException('subcategory does not exist or could not be deleted')
+  //     }
 
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<CategoryInput> {
   //   try {

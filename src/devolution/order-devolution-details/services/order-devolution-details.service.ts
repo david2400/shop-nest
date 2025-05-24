@@ -71,23 +71,23 @@ export class OrderDevolutionDetailsService extends GenericService<
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_order_devolution_detail: id,
-      })
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       id_order_devolution_detail: id,
+  //     })
 
-      if (result.affected === 0) {
-        throw new HttpException(
-          'OrderDevolutionDetail does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     if (result.affected === 0) {
+  //       throw new HttpException(
+  //         'OrderDevolutionDetail does not exist or could not be deleted!',
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<OrderDevolutionDetailInput> {
   //   try {

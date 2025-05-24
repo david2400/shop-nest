@@ -68,23 +68,23 @@ export class ProductFeatureService extends GenericService<ProductFeature, Produc
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        product_id: id,
-      })
+  // async delete(id: number): Promise<UpdateResultDto> {
+  //   try {
+  //     const result: UpdateResult = await this.getRepository().softDelete({
+  //       product_id: id,
+  //     })
 
-      if (result.affected === 0) {
-        throw new HttpException(
-          'ProductFeature does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
+  //     if (result.affected === 0) {
+  //       throw new HttpException(
+  //         'ProductFeature does not exist or could not be deleted!',
+  //         HttpStatus.NOT_FOUND
+  //       )
+  //     }
+  //     return result
+  //   } catch (error) {
+  //     return error
+  //   }
+  // }
 
   // async restore(id: number): Promise<ProductFeatureInput> {
   //   try {

@@ -43,6 +43,6 @@ export class MotiveDevolutionResolver {
   async removeMotiveDevolution(
     @Args('id', {type: () => Int}) id: number
   ): Promise<UpdateResultDto> {
-    return await this.motiveDevolutionService.delete(id)
+    return await this.motiveDevolutionService.deleteById(id)
   }
 }

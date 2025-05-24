@@ -36,6 +36,6 @@ export class CategoryResolver {
 
   @Mutation(() => UpdateResultDto)
   async removeCategory(@Args('id', {type: () => Int}) id: number): Promise<UpdateResultDto> {
-    return await this.categoryService.delete(id)
+    return await this.categoryService.deleteById(id)
   }
 }

@@ -46,24 +46,6 @@ export class MotiveDevolutionService extends GenericService<
     }
   }
 
-  async delete(id: number): Promise<UpdateResultDto> {
-    try {
-      const result: UpdateResult = await this.getRepository().softDelete({
-        id_motive_devolution: id,
-      })
-
-      if (result.affected === 0) {
-        throw new HttpException(
-          'MotiveDevolution does not exist or could not be deleted!',
-          HttpStatus.NOT_FOUND
-        )
-      }
-      return result
-    } catch (error) {
-      return error
-    }
-  }
-
   // async restore(id: number): Promise<MotiveDevolutionInput> {
   //   try {
   //     const results: MotiveDevolution = await this.getRepository().recover({
