@@ -1,8 +1,18 @@
 import {HideField, InputType} from '@nestjs/graphql'
-import {IsOptional, IsDate} from 'class-validator'
+import {IsOptional, IsDate, IsNumber} from 'class-validator'
 
 @InputType({isAbstract: true})
 export class BaseDto {
+  @IsOptional()
+  @IsNumber()
+  @HideField()
+  created_usr: number
+
+  @IsOptional()
+  @IsNumber()
+  @HideField()
+  updated_usr: number
+
   @IsOptional()
   @IsDate()
   @HideField()

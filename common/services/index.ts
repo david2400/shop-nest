@@ -12,8 +12,8 @@ import {
   // FindManyOptions,
 } from 'typeorm'
 import {Mapper} from '../mapper'
-import {IGenericServices} from './genericServices.interface'
 import {UpdateResultDto} from '../domain/dto/update-result.dto'
+import {IGenericServices} from '../interfaces/genericServices/genericServices.interface'
 // import {Mapper} from '../mapper'
 
 @Injectable()
